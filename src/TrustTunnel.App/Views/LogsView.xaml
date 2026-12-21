@@ -1,0 +1,169 @@
+<UserControl x:Class="TrustTunnel.App.Views.LogsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <ComboBox Style="{StaticResource ModernComboBox}" Width="122" SelectedIndex="{Binding LevelIndex}">
+                <ComboBoxItem Content="Все уровни" />
+                <ComboBoxItem Content="Debug+" />
+                <ComboBoxItem Content="Info+" />
+                <ComboBoxItem Content="Warn+" />
+                <ComboBoxItem Content="Ошибки" />
+            </ComboBox>
+            <ComboBox Grid.Column="1" Style="{StaticResource ModernComboBox}" Width="136" Margin="8,0,0,0"
+                      SelectedIndex="{Binding SourceIndex}">
+                <ComboBoxItem Content="Все источники" />
+                <ComboBoxItem Content="Приложение" />
+                <ComboBoxItem Content="Движок" />
+                <ComboBoxItem Content="Маршрутизатор" />
+                <ComboBoxItem Content="Подписки" />
+            </ComboBox>
+
+            <Border Grid.Column="2" Style="{StaticResource SearchShell}" Width="240" HorizontalAlignment="Left"
+                    Margin="8,0,14,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="36" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="&#xE721;" FontFamily="{DynamicResource IconFont}" FontSize="12"
+                               Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                    <TextBox Grid.Column="1" Style="{StaticResource InlineInput}"
+                             Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="1" Text="Поиск по журналу" VerticalAlignment="Center" IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource Muted}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Search}" Value="">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Search}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Column="3" Orientation="Horizontal">
+                <TextBlock Text="{Binding CountText}" Style="{StaticResource Muted}" FontSize="10"
+                           VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ToggleButton Style="{StaticResource IconToggleButton}" Content="&#xE74B;"
+                              IsChecked="{Binding AutoScroll, Mode=TwoWay}" ToolTip="Автопрокрутка"
+                              VerticalAlignment="Center" />
+                <Button x:Name="MoreButton" Style="{StaticResource IconButton}" Content="&#xE712;" FontSize="13"
+                        Margin="2,0,0,0" Click="More_Click" ToolTip="Ещё">
+                    <Button.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="Копировать" Command="{Binding CopyVisibleCommand}" />
+                            <MenuItem Header="Экспорт" Command="{Binding ExportCommand}" />
+                            <MenuItem Header="Открыть папку" Command="{Binding OpenFolderCommand}" />
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+                <Button Style="{StaticResource IconButton}" Content="&#xE74D;" Foreground="{DynamicResource Danger}"
+                        Command="{Binding ClearCommand}" ToolTip="Очистить" Margin="2,0,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}"
+                BorderThickness="1" CornerRadius="16" ClipToBounds="True" Padding="6"
+                Effect="{DynamicResource CardShadow}">
+            <Grid>
+                <ListBox x:Name="LogList" ItemsSource="{Binding Entries}"
+                         SelectedItem="{Binding SelectedEntry}" Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True"
+                         VirtualizingPanel.VirtualizationMode="Recycling">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Root" Background="{TemplateBinding Background}" Padding="9,5"
+                                                CornerRadius="8">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Root" Property="Background"
+                                                        Value="{DynamicResource SurfaceAlt}" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Root" Property="Background"
+                                                        Value="{DynamicResource PrimarySoft}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="62" />
+                                    <ColumnDefinition Width="68" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Timestamp, StringFormat=HH:mm:ss}"
+                                           Style="{StaticResource MonoText}" FontSize="10.5"
+                                           Foreground="{DynamicResource TextMuted}" VerticalAlignment="Top"
+                                           Margin="0,1,0,0" />
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,1,0,0"
+                                            VerticalAlignment="Top">
+                                    <Ellipse Width="5" Height="5" VerticalAlignment="Center"
+                                             Fill="{Binding Level, Converter={StaticResource LogLevelToBrush}}" />
+                                    <TextBlock Text="{Binding Level, Converter={StaticResource LogLevelText}}"
+                                               Style="{StaticResource MonoText}" FontSize="9.5" FontWeight="SemiBold"
+                                               Foreground="{Binding Level, Converter={StaticResource LogLevelToBrush}}"
+                                               Margin="6,0,0,0" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{Binding Message}" Style="{StaticResource MonoText}"
+                                           FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
+                    <Border Width="54" Height="54" CornerRadius="16" Background="{DynamicResource SurfaceAlt}"
+                            HorizontalAlignment="Center">
+                        <TextBlock Text="&#xE8A5;" FontFamily="{DynamicResource IconFont}" FontSize="20"
+                                   Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="Журнал пуст" FontSize="14" FontWeight="SemiBold" Margin="0,12,0,0"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="Здесь появятся события подключения и сообщения движка."
+                               Style="{StaticResource Caption}" FontSize="11" Margin="0,4,0,0"
+                               HorizontalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

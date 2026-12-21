@@ -1,0 +1,104 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Calm slate palette: clear surfaces, one gentle blue accent, no heavy glow. -->
+    <Color x:Key="Color.AppBackground">#0F141B</Color>
+    <Color x:Key="Color.Window">#10161E</Color>
+    <Color x:Key="Color.Sidebar">#0C1118</Color>
+    <Color x:Key="Color.Surface">#161E28</Color>
+    <Color x:Key="Color.SurfaceAlt">#1C2632</Color>
+    <Color x:Key="Color.SurfaceElevated">#202B39</Color>
+    <Color x:Key="Color.SurfaceHover">#263443</Color>
+    <Color x:Key="Color.Border">#263342</Color>
+    <Color x:Key="Color.BorderStrong">#36475B</Color>
+    <Color x:Key="Color.TextPrimary">#F1F5FA</Color>
+    <Color x:Key="Color.TextSecondary">#A9B7C9</Color>
+    <Color x:Key="Color.TextMuted">#7A8A9E</Color>
+    <Color x:Key="Color.Primary">#6FA8FF</Color>
+    <Color x:Key="Color.PrimaryHover">#8CBBFF</Color>
+    <Color x:Key="Color.PrimarySoft">#1B2D46</Color>
+    <Color x:Key="Color.Accent">#93BCFF</Color>
+    <Color x:Key="Color.Success">#4BD5A2</Color>
+    <Color x:Key="Color.SuccessSoft">#15342C</Color>
+    <Color x:Key="Color.Warning">#F0C36A</Color>
+    <Color x:Key="Color.WarningSoft">#382D19</Color>
+    <Color x:Key="Color.Danger">#FF808C</Color>
+    <Color x:Key="Color.DangerSoft">#3A1E25</Color>
+    <Color x:Key="Color.Info">#68C6EF</Color>
+    <Color x:Key="Color.Chip">#1B2430</Color>
+    <Color x:Key="Color.ChipBorder">#2B3949</Color>
+
+    <SolidColorBrush x:Key="AppBackground" Color="{StaticResource Color.AppBackground}" />
+    <SolidColorBrush x:Key="Window" Color="{StaticResource Color.Window}" />
+    <SolidColorBrush x:Key="Sidebar" Color="{StaticResource Color.Sidebar}" />
+    <SolidColorBrush x:Key="Surface" Color="{StaticResource Color.Surface}" />
+    <SolidColorBrush x:Key="SurfaceAlt" Color="{StaticResource Color.SurfaceAlt}" />
+    <SolidColorBrush x:Key="SurfaceElevated" Color="{StaticResource Color.SurfaceElevated}" />
+    <SolidColorBrush x:Key="SurfaceHover" Color="{StaticResource Color.SurfaceHover}" />
+    <SolidColorBrush x:Key="Border" Color="{StaticResource Color.Border}" />
+    <SolidColorBrush x:Key="BorderStrong" Color="{StaticResource Color.BorderStrong}" />
+    <SolidColorBrush x:Key="TextPrimary" Color="{StaticResource Color.TextPrimary}" />
+    <SolidColorBrush x:Key="TextSecondary" Color="{StaticResource Color.TextSecondary}" />
+    <SolidColorBrush x:Key="TextMuted" Color="{StaticResource Color.TextMuted}" />
+    <SolidColorBrush x:Key="Primary" Color="{StaticResource Color.Primary}" />
+    <SolidColorBrush x:Key="PrimaryHover" Color="{StaticResource Color.PrimaryHover}" />
+    <SolidColorBrush x:Key="PrimarySoft" Color="{StaticResource Color.PrimarySoft}" />
+    <SolidColorBrush x:Key="Accent" Color="{StaticResource Color.Accent}" />
+    <SolidColorBrush x:Key="Success" Color="{StaticResource Color.Success}" />
+    <SolidColorBrush x:Key="SuccessSoft" Color="{StaticResource Color.SuccessSoft}" />
+    <SolidColorBrush x:Key="Warning" Color="{StaticResource Color.Warning}" />
+    <SolidColorBrush x:Key="WarningSoft" Color="{StaticResource Color.WarningSoft}" />
+    <SolidColorBrush x:Key="Danger" Color="{StaticResource Color.Danger}" />
+    <SolidColorBrush x:Key="DangerSoft" Color="{StaticResource Color.DangerSoft}" />
+    <SolidColorBrush x:Key="Info" Color="{StaticResource Color.Info}" />
+    <SolidColorBrush x:Key="ChipBackground" Color="{StaticResource Color.Chip}" />
+    <SolidColorBrush x:Key="ChipBorder" Color="{StaticResource Color.ChipBorder}" />
+    <SolidColorBrush x:Key="Transparent" Color="Transparent" />
+    <SolidColorBrush x:Key="Overlay" Color="#B30A0F15" />
+    <SolidColorBrush x:Key="Line" Color="#202B37" />
+    <SolidColorBrush x:Key="Scrim" Color="#66000000" />
+
+    <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#5B95F5" Offset="0" />
+        <GradientStop Color="#7FB4FF" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="AccentGradientSoft" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#223854" Offset="0" />
+        <GradientStop Color="#2A3B56" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ConnectedGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#35C595" Offset="0" />
+        <GradientStop Color="#4FB4F5" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DangerGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF8B96" Offset="0" />
+        <GradientStop Color="#F06A78" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="WindowGlow" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#10161E" Offset="0" />
+        <GradientStop Color="#10161E" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SurfaceGradient" StartPoint="0,0" EndPoint="0.35,1">
+        <GradientStop Color="#18212C" Offset="0" />
+        <GradientStop Color="#151D27" Offset="1" />
+    </LinearGradientBrush>
+
+    <RadialGradientBrush x:Key="AmbientGlow" GradientOrigin="0.16,0" Center="0.16,0" RadiusX="0.9" RadiusY="0.9">
+        <GradientStop Color="#162C4A70" Offset="0" />
+        <GradientStop Color="#00000000" Offset="1" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="AmbientGlowAlt" GradientOrigin="0.94,1" Center="0.94,1" RadiusX="0.7" RadiusY="0.7">
+        <GradientStop Color="#0F2C5548" Offset="0" />
+        <GradientStop Color="#00000000" Offset="1" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="HaloGlow" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#2A5B95F5" Offset="0" />
+        <GradientStop Color="#005B95F5" Offset="1" />
+    </RadialGradientBrush>
+
+    <DropShadowEffect x:Key="CardShadow" BlurRadius="26" ShadowDepth="8" Opacity="0.22" Color="#000000" />
+    <DropShadowEffect x:Key="FloatShadow" BlurRadius="20" ShadowDepth="6" Opacity="0.26" Color="#000000" />
+    <DropShadowEffect x:Key="DialogShadow" BlurRadius="44" ShadowDepth="14" Opacity="0.42" Color="#000000" />
+    <DropShadowEffect x:Key="GlowShadow" BlurRadius="24" ShadowDepth="0" Opacity="0.26" Color="#5B95F5" />
+    <DropShadowEffect x:Key="ConnectedGlow" BlurRadius="26" ShadowDepth="0" Opacity="0.24" Color="#35C595" />
+    <DropShadowEffect x:Key="ThumbShadow" BlurRadius="5" ShadowDepth="1" Opacity="0.26" Color="#000000" />
+</ResourceDictionary>
