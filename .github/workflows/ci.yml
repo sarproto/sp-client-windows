@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build-test-publish:
+    name: Build, test and publish (win-x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout (with shared submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build TrustTunnelUI.slnx -c Release --nologo
+
+      - name: Test
+        run: >-
+          dotnet test TrustTunnelUI.slnx -c Release --no-build --nologo
+          --logger "trx;LogFileName=windows-tests.trx"
+          --results-directory artifacts/test-results
+
+      - name: Publish (self-contained win-x64)
+        run: .\scripts\publish.ps1
+
+      - name: Package build artifact
+        run: |
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          Compress-Archive -Path publish\* -DestinationPath artifacts\ttui-client-windows-win-x64.zip -Force
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ttui-client-windows-win-x64
+          path: artifacts/ttui-client-windows-win-x64.zip
+          if-no-files-found: error
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-test-results
+          path: artifacts/test-results
+          if-no-files-found: ignore
+
+  release:
+    name: GitHub Release (version tags)
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build-test-publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ttui-client-windows-win-x64
+          path: dist
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: >-
+          gh release create "$TAG" dist/ttui-client-windows-win-x64.zip
+          --title "TrustTunnel UI for Windows $TAG"
+          --generate-notes
