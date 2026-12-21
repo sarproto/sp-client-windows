@@ -32,7 +32,7 @@
                                VerticalAlignment="Center" />
                     <TextBox Grid.Column="1" Style="{StaticResource InlineInput}"
                              Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBlock Grid.Column="1" Text="Поиск серверов" VerticalAlignment="Center" IsHitTestVisible="False">
+                    <TextBlock Grid.Column="1" Text="Search servers" VerticalAlignment="Center" IsHitTestVisible="False">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock" BasedOn="{StaticResource Muted}">
                                 <Setter Property="Visibility" Value="Collapsed" />
@@ -53,11 +53,11 @@
             <TextBlock Grid.Column="1" Text="{Binding CountText}" Style="{StaticResource Muted}"
                        VerticalAlignment="Center" Margin="0,0,12,0" />
             <Button Grid.Column="2" x:Name="AddButton" Style="{StaticResource PrimaryButton}"
-                    Click="AddButton_Click" Height="38" Padding="14,0" ToolTip="Добавить сервер">
+                    Click="AddButton_Click" Height="38" Padding="14,0" ToolTip="Add server">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE710;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                Foreground="White" VerticalAlignment="Center" />
-                    <TextBlock Text="Добавить" Foreground="White" FontWeight="SemiBold" Margin="7,0,0,0"
+                    <TextBlock Text="Add" Foreground="White" FontWeight="SemiBold" Margin="7,0,0,0"
                                VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
@@ -136,7 +136,7 @@
 
                                         <!-- Ping is shown only once known -->
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
-                                                    Margin="0,0,10,0" ToolTip="Задержка">
+                                                    Margin="0,0,10,0" ToolTip="Latency">
                                             <StackPanel.Style>
                                                 <Style TargetType="StackPanel">
                                                     <Setter Property="Visibility" Value="Visible" />
@@ -154,20 +154,20 @@
                                         </StackPanel>
 
                                         <Button Grid.Column="3" Style="{StaticResource IconButton}" Content="&#xE712;"
-                                                FontSize="13" VerticalAlignment="Center" ToolTip="Действия"
+                                                FontSize="13" VerticalAlignment="Center" ToolTip="Actions"
                                                 Click="ServerMenu_Click">
                                             <Button.ContextMenu>
                                                 <ContextMenu>
-                                                    <MenuItem Header="Подключить" Command="{Binding Owner.ConnectCommand}"
+                                                    <MenuItem Header="Connect" Command="{Binding Owner.ConnectCommand}"
                                                               CommandParameter="{Binding}" />
-                                                    <MenuItem Header="Изменить" Command="{Binding Owner.EditCommand}"
+                                                    <MenuItem Header="Edit" Command="{Binding Owner.EditCommand}"
                                                               CommandParameter="{Binding}" />
-                                                    <MenuItem Header="Обновить подписку" Command="{Binding Owner.RefreshCommand}"
+                                                    <MenuItem Header="Refresh subscription" Command="{Binding Owner.RefreshCommand}"
                                                               CommandParameter="{Binding}" />
-                                                    <MenuItem Header="Скопировать ссылку" Command="{Binding Owner.CopyLinkCommand}"
+                                                    <MenuItem Header="Copy link" Command="{Binding Owner.CopyLinkCommand}"
                                                               CommandParameter="{Binding}" />
                                                     <Separator />
-                                                    <MenuItem Header="Удалить" Command="{Binding Owner.DeleteCommand}"
+                                                    <MenuItem Header="Delete" Command="{Binding Owner.DeleteCommand}"
                                                               CommandParameter="{Binding}" />
                                                 </ContextMenu>
                                             </Button.ContextMenu>
@@ -188,9 +188,9 @@
                                    Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Center"
                                    VerticalAlignment="Center" />
                     </Border>
-                    <TextBlock Text="Пока нет серверов" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"
+                    <TextBlock Text="No servers yet" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"
                                Margin="0,14,0,0" />
-                    <TextBlock Text="Добавьте ссылку tt://, файл или подписку — сервер появится здесь."
+                    <TextBlock Text="Add a tt:// link, a file or a subscription — the server will appear here."
                                Style="{StaticResource Caption}" TextAlignment="Center" MaxWidth="360"
                                TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,5,0,0" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
@@ -198,12 +198,12 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE710;" FontFamily="{DynamicResource IconFont}" FontSize="10"
                                            Foreground="White" VerticalAlignment="Center" />
-                                <TextBlock Text="Добавить" Foreground="White" FontWeight="SemiBold" Margin="7,0,0,0"
+                                <TextBlock Text="Add" Foreground="White" FontWeight="SemiBold" Margin="7,0,0,0"
                                            VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Content="&#xE77F;" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
-                                Command="{Binding ImportClipboardCommand}" ToolTip="Вставить из буфера"
+                                Command="{Binding ImportClipboardCommand}" ToolTip="Paste from clipboard"
                                 Width="40" Height="38" Padding="0" FontFamily="{DynamicResource IconFont}"
                                 FontSize="12" />
                     </StackPanel>
@@ -217,14 +217,14 @@
                     BorderBrush="{DynamicResource Line}" BorderThickness="1"
                     Effect="{DynamicResource FloatShadow}">
                 <StackPanel>
-                    <TextBlock Text="Добавить сервер" FontSize="10.5" FontWeight="SemiBold"
+                    <TextBlock Text="Add server" FontSize="10.5" FontWeight="SemiBold"
                                Foreground="{DynamicResource TextMuted}" Margin="10,6,0,5" />
                     <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" Padding="10,8"
                             Command="{Binding AddFromTextCommand}" Click="CloseAddPopup">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE71B;" FontFamily="{DynamicResource IconFont}" FontSize="13"
                                        Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
-                            <TextBlock Text="Ссылка tt://" Margin="10,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock Text="tt:// link" Margin="10,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" Padding="10,8"
@@ -232,7 +232,7 @@
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE8E5;" FontFamily="{DynamicResource IconFont}" FontSize="13"
                                        Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
-                            <TextBlock Text="Из файла" Margin="10,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock Text="From file" Margin="10,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" Padding="10,8"
@@ -240,7 +240,7 @@
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE895;" FontFamily="{DynamicResource IconFont}" FontSize="13"
                                        Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
-                            <TextBlock Text="Подписка по URL" Margin="10,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock Text="Subscription URL" Margin="10,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <Separator />
@@ -249,7 +249,7 @@
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE70F;" FontFamily="{DynamicResource IconFont}" FontSize="13"
                                        Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
-                            <TextBlock Text="Вручную" Margin="10,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock Text="Manually" Margin="10,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                 </StackPanel>

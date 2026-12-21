@@ -81,7 +81,7 @@ jobs:
           --target "$env:SHA"
           --title "Windows build ${{ github.run_number }}"
           --prerelease
-          --notes "Автоматическая сборка из ветки main. Коммит: $env:SHA. Запуск: $env:RUN_URL"
+          --notes "Automated build from the main branch. Commit: $env:SHA. Run: $env:RUN_URL"
 
       - name: Publish stable release (version tag)
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')

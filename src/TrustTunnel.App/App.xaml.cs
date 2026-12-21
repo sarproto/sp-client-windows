@@ -38,13 +38,13 @@ public partial class App : Application
         DispatcherUnhandledException += OnDispatcherUnhandledException;
         TaskScheduler.UnobservedTaskException += (_, args) =>
         {
-            AppLog.Error("app", "Необработанное исключение задачи", args.Exception);
+            AppLog.Error("app", "Unhandled task exception", args.Exception);
             args.SetObserved();
         };
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
         {
             if (args.ExceptionObject is Exception ex)
-                AppLog.Error("app", "Критическая ошибка", ex);
+                AppLog.Error("app", "Fatal error", ex);
         };
 
         ThemeManager.Apply(settings.Theme);
@@ -82,7 +82,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            AppLog.Debug("app", "Регистрация tt:// не удалась: " + ex.Message);
+            AppLog.Debug("app", "Failed to register tt://: " + ex.Message);
         }
 
         var window = new MainWindow();
@@ -214,7 +214,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            AppLog.Error("app", "Ошибка запуска", ex);
+            AppLog.Error("app", "Startup error", ex);
         }
     }
 
@@ -267,7 +267,7 @@ public partial class App : Application
             case "profile":
             {
                 var profile = AppServices.State.SelectedProfile;
-                return new ProfileEditorWindow(profile, "Настройки сервера");
+                return new ProfileEditorWindow(profile, "Server settings");
             }
             case "import":
             {
@@ -281,14 +281,14 @@ public partial class App : Application
                     Target = Core.Models.RuleTargetType.DomainSuffix,
                     Value = "example.com, *.example.net",
                     Action = Core.Models.RuleAction.Proxy,
-                    Name = "Пример правила",
+                    Name = "Sample rule",
                 });
             case "message":
             {
                 var dialog = new MessageDialog();
-                dialog.TitleText.Text = "Не удалось подключиться";
-                dialog.MessageText.Text = "Сервер не подтвердил подключение за 50 секунд. Проверьте адрес, логин, пароль и сертификат.";
-                dialog.PrimaryButton.Content = "Понятно";
+                dialog.TitleText.Text = "Failed to connect";
+                dialog.MessageText.Text = "The server did not confirm the connection within 50 seconds. Check the address, username, password and certificate.";
+                dialog.PrimaryButton.Content = "Got it";
                 dialog.CancelButton.Visibility = Visibility.Collapsed;
                 return dialog;
             }
@@ -314,11 +314,11 @@ public partial class App : Application
             if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
             using var stream = File.Create(path);
             encoder.Save(stream);
-            AppLog.Info("app", "Снимок интерфейса сохранён: " + path);
+            AppLog.Info("app", "UI screenshot saved: " + path);
         }
         catch (Exception ex)
         {
-            AppLog.Warn("app", "Не удалось сделать снимок: " + ex.Message);
+            AppLog.Warn("app", "Failed to take a screenshot: " + ex.Message);
         }
     }
 
@@ -343,7 +343,7 @@ public partial class App : Application
                 catch (OperationCanceledException) { break; }
                 catch (Exception ex)
                 {
-                    AppLog.Debug("app", "Канал второго экземпляра: " + ex.Message);
+                    AppLog.Debug("app", "Second instance channel: " + ex.Message);
                     try { await Task.Delay(500, token).ConfigureAwait(false); } catch { break; }
                 }
             }
@@ -383,7 +383,7 @@ public partial class App : Application
             }
             catch (Exception ex)
             {
-                AppServices.Dialogs.Info("Ошибка импорта", ex.Message);
+                AppServices.Dialogs.Info("Import error", ex.Message);
             }
         }
         var connect = FindArg(args, "--connect-profile");
@@ -396,11 +396,11 @@ public partial class App : Application
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        AppLog.Error("app", "Необработанная ошибка интерфейса: " + e.Exception);
+        AppLog.Error("app", "Unhandled UI error: " + e.Exception);
         e.Handled = true;
         try
         {
-            AppServices.Dialogs?.Info("Неожиданная ошибка", e.Exception.Message);
+            AppServices.Dialogs?.Info("Unexpected error", e.Exception.Message);
         }
         catch { /* ignore */ }
     }

@@ -21,7 +21,7 @@
             <!-- Default action + one primary action -->
             <Grid>
                 <StackPanel>
-                    <TextBlock Text="Если правило не совпало" FontSize="11.5"
+                    <TextBlock Text="If no rule matches" FontSize="11.5"
                                Foreground="{DynamicResource TextSecondary}" />
                     <Border Style="{StaticResource SegmentGroup}" HorizontalAlignment="Left" Margin="0,7,0,0">
                         <StackPanel Orientation="Horizontal">
@@ -30,7 +30,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE72E;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                                VerticalAlignment="Center" />
-                                    <TextBlock Text="Через VPN" Margin="7,0,0,0" VerticalAlignment="Center"
+                                    <TextBlock Text="Via VPN" Margin="7,0,0,0" VerticalAlignment="Center"
                                                FontSize="12" />
                                 </StackPanel>
                             </RadioButton>
@@ -40,7 +40,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE774;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                                VerticalAlignment="Center" />
-                                    <TextBlock Text="Напрямую" Margin="7,0,0,0" VerticalAlignment="Center"
+                                    <TextBlock Text="Direct" Margin="7,0,0,0" VerticalAlignment="Center"
                                                FontSize="12" />
                                 </StackPanel>
                             </RadioButton>
@@ -49,11 +49,11 @@
                 </StackPanel>
 
                 <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                        Command="{Binding AddRuleCommand}" Padding="14,9" ToolTip="Новое правило">
+                        Command="{Binding AddRuleCommand}" Padding="14,9" ToolTip="New rule">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE710;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                    Foreground="White" VerticalAlignment="Center" />
-                        <TextBlock Text="Добавить правило" Foreground="White" FontWeight="SemiBold"
+                        <TextBlock Text="Add rule" Foreground="White" FontWeight="SemiBold"
                                    Margin="7,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -105,18 +105,18 @@
                                                        Foreground="{Binding Action, Converter={StaticResource RuleActionToBrush}}" />
                                         </StackPanel>
                                         <Button Grid.Column="3" Style="{StaticResource IconButton}" Content="&#xE712;"
-                                                FontSize="13" VerticalAlignment="Center" ToolTip="Действия"
+                                                FontSize="13" VerticalAlignment="Center" ToolTip="Actions"
                                                 Click="RuleMenu_Click">
                                             <Button.ContextMenu>
                                                 <ContextMenu>
-                                                    <MenuItem Header="Изменить" Command="{Binding Owner.EditRuleCommand}"
+                                                    <MenuItem Header="Edit" Command="{Binding Owner.EditRuleCommand}"
                                                               CommandParameter="{Binding}" />
-                                                    <MenuItem Header="Выше" Command="{Binding Owner.MoveUpCommand}"
+                                                    <MenuItem Header="Move up" Command="{Binding Owner.MoveUpCommand}"
                                                               CommandParameter="{Binding}" />
-                                                    <MenuItem Header="Ниже" Command="{Binding Owner.MoveDownCommand}"
+                                                    <MenuItem Header="Move down" Command="{Binding Owner.MoveDownCommand}"
                                                               CommandParameter="{Binding}" />
                                                     <Separator />
-                                                    <MenuItem Header="Удалить" Command="{Binding Owner.DeleteRuleCommand}"
+                                                    <MenuItem Header="Delete" Command="{Binding Owner.DeleteRuleCommand}"
                                                               CommandParameter="{Binding}" />
                                                 </ContextMenu>
                                             </Button.ContextMenu>
@@ -129,9 +129,9 @@
 
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,18"
                                 Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="Пока нет правил" FontSize="13" FontWeight="SemiBold"
+                        <TextBlock Text="No rules yet" FontSize="13" FontWeight="SemiBold"
                                    HorizontalAlignment="Center" />
-                        <TextBlock Text="Добавьте первое правило или выберите готовый набор в разделе «Дополнительно»."
+                        <TextBlock Text="Add your first rule or pick a preset in the Advanced section."
                                    Style="{StaticResource Caption}" FontSize="11" TextAlignment="Center"
                                    MaxWidth="380" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,4,0,0" />
                     </StackPanel>
@@ -143,12 +143,12 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE713;" FontFamily="{DynamicResource IconFont}" FontSize="14"
                                    Foreground="{DynamicResource Primary}" VerticalAlignment="Center" />
-                        <TextBlock Text="Дополнительно" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
+                        <TextBlock Text="Advanced" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Expander.Header>
                 <StackPanel>
-                    <TextBlock Text="Правила проверяются сверху вниз — первое совпадение определяет маршрут."
+                    <TextBlock Text="Rules are checked top to bottom — the first match decides the route."
                                Style="{StaticResource Muted}" FontSize="10.5" Margin="0,0,0,12" />
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -160,7 +160,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="UDP через прокси" FontSize="12" VerticalAlignment="Center" />
+                            <TextBlock Text="UDP via proxy" FontSize="12" VerticalAlignment="Center" />
                             <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                           IsChecked="{Binding EnableUdp, Mode=TwoWay}" />
                         </Grid>
@@ -169,13 +169,13 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Локальная сеть напрямую" FontSize="12" VerticalAlignment="Center" />
+                            <TextBlock Text="Local network direct" FontSize="12" VerticalAlignment="Center" />
                             <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                           IsChecked="{Binding BypassPrivateNetworks, Mode=TwoWay}" />
                         </Grid>
                     </Grid>
 
-                    <TextBlock Text="Быстрые наборы" Style="{StaticResource FieldLabel}" Margin="0,16,0,0" />
+                    <TextBlock Text="Quick presets" Style="{StaticResource FieldLabel}" Margin="0,16,0,0" />
                     <ItemsControl ItemsSource="{Binding Presets}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
@@ -193,7 +193,7 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <TextBlock Text="Проверить маршрут" FontSize="11.5" FontWeight="SemiBold"
+                    <TextBlock Text="Check route" FontSize="11.5" FontWeight="SemiBold"
                                Foreground="{DynamicResource TextSecondary}" Margin="0,18,0,10" />
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -204,22 +204,22 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,8,0">
-                            <TextBlock Text="Домен или IP" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="Domain or IP" Style="{StaticResource FieldLabel}" />
                             <TextBox Style="{StaticResource ModernTextBox}"
                                      Text="{Binding TestHost, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="0,0,8,0">
-                            <TextBlock Text="Порт" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="Port" Style="{StaticResource FieldLabel}" />
                             <TextBox Style="{StaticResource ModernTextBox}"
                                      Text="{Binding TestPort, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                         <StackPanel Grid.Column="2" Margin="0,0,8,0">
-                            <TextBlock Text="Процесс" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="Process" Style="{StaticResource FieldLabel}" />
                             <TextBox Style="{StaticResource ModernTextBox}"
                                      Text="{Binding TestProcess, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                         <StackPanel Grid.Column="3" Margin="0,0,8,0" Width="82">
-                            <TextBlock Text="Протокол" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="Protocol" Style="{StaticResource FieldLabel}" />
                             <ComboBox Style="{StaticResource ModernComboBox}" SelectedIndex="{Binding TestProtocolIndex}">
                                 <ComboBoxItem Content="TCP" />
                                 <ComboBoxItem Content="UDP" />
@@ -228,38 +228,38 @@
                         <Button Grid.Column="4" Content="&#xE73E;" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding TestCommand}" VerticalAlignment="Bottom" Height="38" Width="42"
                                 Padding="0" FontFamily="{DynamicResource IconFont}" FontSize="12"
-                                ToolTip="Проверить маршрут" />
+                                ToolTip="Check route" />
                     </Grid>
                     <TextBlock Style="{StaticResource HintText}" Margin="0,8,0,0"
                                Visibility="{Binding HasTestResult, Converter={StaticResource BoolToVisibility}}">
-                        <Run Text="Результат:" FontWeight="SemiBold" />
+                        <Run Text="Result:" FontWeight="SemiBold" />
                         <Run Text="{Binding TestActionText, Mode=OneWay}" />
                         <Run Text="{Binding TestRuleText, Mode=OneWay}" Foreground="{DynamicResource TextMuted}" />
                     </TextBlock>
 
                     <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
                         <Button Style="{StaticResource GhostButton}" Command="{Binding ImportRulesCommand}"
-                                ToolTip="Импорт" Margin="0,0,4,0">
+                                ToolTip="Import" Margin="0,0,4,0">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE8B5;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Импорт" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Import" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource GhostButton}" Command="{Binding ExportRulesCommand}"
-                                ToolTip="Экспорт" Margin="0,0,4,0">
+                                ToolTip="Export" Margin="0,0,4,0">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE78C;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Экспорт" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Export" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource GhostButton}" Foreground="{DynamicResource Danger}"
-                                Command="{Binding ClearRulesCommand}" ToolTip="Очистить правила">
+                                Command="{Binding ClearRulesCommand}" ToolTip="Clear rules">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE74D;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            Foreground="{DynamicResource Danger}" VerticalAlignment="Center" />
-                                <TextBlock Text="Очистить" Margin="7,0,0,0" FontSize="11.5"
+                                <TextBlock Text="Clear" Margin="7,0,0,0" FontSize="11.5"
                                            Foreground="{DynamicResource Danger}" />
                             </StackPanel>
                         </Button>

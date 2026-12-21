@@ -31,10 +31,10 @@ public sealed class DialogService(IClipboardService clipboard) : IDialogService
     }
 
     public bool Confirm(string title, string message, string primary = "OK", bool danger = false) =>
-        MessageDialog.Show(Owner, title, message, primary, "Отмена", danger);
+        MessageDialog.Show(Owner, title, message, primary, "Cancel", danger);
 
     public void Info(string title, string message) =>
-        MessageDialog.Show(Owner, title, message, "Понятно");
+        MessageDialog.Show(Owner, title, message, "Got it");
 
     public string? OpenFile(string title, IReadOnlyList<FilePickerFilter> filters)
     {
@@ -62,7 +62,7 @@ public sealed class DialogService(IClipboardService clipboard) : IDialogService
     private static string BuildFilter(IReadOnlyList<FilePickerFilter> filters)
     {
         var parts = filters.Select(filter => $"{filter.Name} ({filter.Pattern})|{filter.Pattern}").ToList();
-        parts.Add("Все файлы (*.*)|*.*");
+        parts.Add("All files (*.*)|*.*");
         return string.Join("|", parts);
     }
 }

@@ -43,9 +43,9 @@ public sealed class TrayService : IDisposable
             if (status.State == _lastState) return;
             _lastState = status.State;
             if (status.State == Core.Models.ConnectionState.Connected)
-                ShowNotification("Подключено", $"{status.ProfileName} · {(status.Mode == Core.Models.ConnectionMode.Tun ? "TUN" : "Proxy")}");
+                ShowNotification("Connected", $"{status.ProfileName} · {(status.Mode == Core.Models.ConnectionMode.Tun ? "TUN" : "Proxy")}");
             else if (status.State == Core.Models.ConnectionState.Error)
-                ShowNotification("Соединение потеряно", status.Error ?? "Не удалось подключиться");
+                ShowNotification("Connection lost", status.Error ?? "Failed to connect");
         });
         AppServices.State.Profiles.CollectionChanged += (_, _) => Application.Current?.Dispatcher.BeginInvoke(RebuildMenu);
         UpdateTooltip();
@@ -60,7 +60,7 @@ public sealed class TrayService : IDisposable
     private void RebuildMenu()
     {
         _menu.Items.Clear();
-        var show = new WinForms.ToolStripMenuItem("Открыть TrustTunnel UI");
+        var show = new WinForms.ToolStripMenuItem("Open TrustTunnel UI");
         show.Font = new Font(show.Font, System.Drawing.FontStyle.Bold);
         show.Click += (_, _) => ShowWindow();
         _menu.Items.Add(show);
@@ -68,7 +68,7 @@ public sealed class TrayService : IDisposable
 
         var status = AppServices.Connection.GetStatus();
         var toggle = new WinForms.ToolStripMenuItem(
-            status.State == Core.Models.ConnectionState.Connected ? "Отключить" : "Подключить");
+            status.State == Core.Models.ConnectionState.Connected ? "Disconnect" : "Connect");
         toggle.Click += async (_, _) =>
         {
             if (AppServices.Connection.State == Core.Models.ConnectionState.Connected)
@@ -80,7 +80,7 @@ public sealed class TrayService : IDisposable
         };
         _menu.Items.Add(toggle);
 
-        var servers = new WinForms.ToolStripMenuItem("Сервер");
+        var servers = new WinForms.ToolStripMenuItem("Server");
         foreach (var profile in AppServices.State.Profiles)
         {
             var item = new WinForms.ToolStripMenuItem(profile.Name)
@@ -97,18 +97,18 @@ public sealed class TrayService : IDisposable
             servers.DropDownItems.Add(item);
         }
         if (servers.DropDownItems.Count == 0)
-            servers.DropDownItems.Add(new WinForms.ToolStripMenuItem("Нет серверов") { Enabled = false });
+            servers.DropDownItems.Add(new WinForms.ToolStripMenuItem("No servers") { Enabled = false });
         _menu.Items.Add(servers);
 
         _menu.Items.Add(new WinForms.ToolStripSeparator());
-        var routing = new WinForms.ToolStripMenuItem("Маршрутизация");
+        var routing = new WinForms.ToolStripMenuItem("Routing");
         routing.Click += (_, _) =>
         {
             AppServices.Main.Navigate("routing");
             ShowWindow();
         };
         _menu.Items.Add(routing);
-        var logs = new WinForms.ToolStripMenuItem("Журнал");
+        var logs = new WinForms.ToolStripMenuItem("Logs");
         logs.Click += (_, _) =>
         {
             AppServices.Main.Navigate("logs");
@@ -117,7 +117,7 @@ public sealed class TrayService : IDisposable
         _menu.Items.Add(logs);
 
         _menu.Items.Add(new WinForms.ToolStripSeparator());
-        var exit = new WinForms.ToolStripMenuItem("Выход");
+        var exit = new WinForms.ToolStripMenuItem("Exit");
         exit.Click += async (_, _) => await App.RequestExitAsync();
         _menu.Items.Add(exit);
     }
@@ -127,11 +127,11 @@ public sealed class TrayService : IDisposable
         var status = AppServices.Connection.GetStatus();
         var text = status.State switch
         {
-            Core.Models.ConnectionState.Connected => $"TrustTunnel · подключено · {status.ProfileName}",
-            Core.Models.ConnectionState.Connecting => "TrustTunnel · подключение…",
-            Core.Models.ConnectionState.Reconnecting => "TrustTunnel · переподключение…",
-            Core.Models.ConnectionState.Error => "TrustTunnel · ошибка",
-            _ => "TrustTunnel UI · не подключено",
+            Core.Models.ConnectionState.Connected => $"TrustTunnel · connected · {status.ProfileName}",
+            Core.Models.ConnectionState.Connecting => "TrustTunnel · connecting…",
+            Core.Models.ConnectionState.Reconnecting => "TrustTunnel · reconnecting…",
+            Core.Models.ConnectionState.Error => "TrustTunnel · error",
+            _ => "TrustTunnel UI · not connected",
         };
         try { _notifyIcon.Text = text.Length > 63 ? text[..63] : text; } catch { /* ignore */ }
     }
@@ -152,7 +152,7 @@ public sealed class TrayService : IDisposable
     {
         if (_closeHintShown) return;
         _closeHintShown = true;
-        ShowNotification("TrustTunnel UI", "Приложение свёрнуто в трей и продолжает работать.");
+        ShowNotification("TrustTunnel UI", "The application is minimized to the tray and keeps running.");
     }
 
     public void Dispose()

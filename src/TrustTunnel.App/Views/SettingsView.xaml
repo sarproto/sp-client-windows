@@ -25,7 +25,7 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE771;" FontFamily="{DynamicResource IconFont}" FontSize="14"
                                    Foreground="{DynamicResource Primary}" VerticalAlignment="Center" />
-                        <TextBlock Text="Основное" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
+                        <TextBlock Text="General" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Expander.Header>
@@ -35,12 +35,12 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Тема" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Theme" Style="{StaticResource RowLabel}" />
                         <ComboBox Grid.Column="1" Style="{StaticResource ModernComboBox}" Width="176"
                                   SelectedIndex="{Binding ThemeIndex}">
-                            <ComboBoxItem Content="Тёмная" />
-                            <ComboBoxItem Content="Светлая" />
-                            <ComboBoxItem Content="Системная" />
+                            <ComboBoxItem Content="Dark" />
+                            <ComboBoxItem Content="Light" />
+                            <ComboBoxItem Content="System" />
                         </ComboBox>
                     </Grid>
                     <Grid Style="{StaticResource Row}">
@@ -48,7 +48,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Запускать при входе в систему" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Launch at login" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding LaunchAtStartup, Mode=TwoWay}" />
                     </Grid>
@@ -57,7 +57,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Запускать свёрнутым" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Start minimized" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding StartMinimized, Mode=TwoWay}" />
                     </Grid>
@@ -66,7 +66,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Сворачивать в трей" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Minimize to tray" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" />
                     </Grid>
@@ -75,7 +75,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Закрывать в трей" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Close to tray" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding CloseToTray, Mode=TwoWay}" />
                     </Grid>
@@ -84,7 +84,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Уведомления" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Notifications" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding ShowNotifications, Mode=TwoWay}" />
                     </Grid>
@@ -96,7 +96,7 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE705;" FontFamily="{DynamicResource IconFont}" FontSize="14"
                                    Foreground="{DynamicResource Primary}" VerticalAlignment="Center" />
-                        <TextBlock Text="Подключение" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
+                        <TextBlock Text="Connection" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Expander.Header>
@@ -106,7 +106,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Режим" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Mode" Style="{StaticResource RowLabel}" />
                         <Border Grid.Column="1" Style="{StaticResource SegmentGroup}" Padding="2">
                             <StackPanel Orientation="Horizontal">
                                 <RadioButton Content="Proxy" GroupName="SetMode" Style="{StaticResource SegmentRadio}"
@@ -123,7 +123,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Системный прокси" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="System proxy" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding EnableSystemProxy, Mode=TwoWay}" />
                     </Grid>
@@ -132,7 +132,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Автоподключение" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Auto-connect" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding AutoConnect, Mode=TwoWay}" />
                     </Grid>
@@ -142,7 +142,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Сервер для автозапуска" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Server for auto-connect" Style="{StaticResource RowLabel}" />
                         <ComboBox Grid.Column="1" Style="{StaticResource ModernComboBox}" Width="196"
                                   ItemsSource="{Binding AutoConnectChoices}" SelectedItem="{Binding SelectedAutoConnect}">
                             <ComboBox.ItemTemplate>
@@ -157,7 +157,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Автопереподключение" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Auto-reconnect" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding AutoReconnect, Mode=TwoWay}" />
                     </Grid>
@@ -169,7 +169,7 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE950;" FontFamily="{DynamicResource IconFont}" FontSize="14"
                                    Foreground="{DynamicResource Primary}" VerticalAlignment="Center" />
-                        <TextBlock Text="Дополнительно" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
+                        <TextBlock Text="Advanced" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Expander.Header>
@@ -197,7 +197,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Показывать внешний IP" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Show external IP" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding DetectExternalIp, Mode=TwoWay}" />
                     </Grid>
@@ -206,7 +206,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Порт прокси" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Proxy port" Style="{StaticResource RowLabel}" />
                         <TextBox Grid.Column="1" Style="{StaticResource ModernTextBox}" Width="90"
                                  Text="{Binding ProxyPortText, UpdateSourceTrigger=LostFocus}" />
                     </Grid>
@@ -215,7 +215,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Порт движка" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Engine port" Style="{StaticResource RowLabel}" />
                         <TextBox Grid.Column="1" Style="{StaticResource ModernTextBox}" Width="90"
                                  Text="{Binding EnginePortText, UpdateSourceTrigger=LostFocus}" />
                     </Grid>
@@ -224,7 +224,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Принимать подключения из LAN" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Accept connections from LAN" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding AllowLanConnections, Mode=TwoWay}" />
                     </Grid>
@@ -235,10 +235,10 @@
                             <ColumnDefinition Width="1*" />
                         </Grid.ColumnDefinitions>
                         <TextBox Style="{StaticResource ModernTextBox}" Margin="0,0,6,0"
-                                 Text="{Binding RouterUsername, UpdateSourceTrigger=PropertyChanged}" ToolTip="Логин" />
+                                 Text="{Binding RouterUsername, UpdateSourceTrigger=PropertyChanged}" ToolTip="Username" />
                         <PasswordBox Grid.Column="1" Style="{StaticResource ModernPasswordBox}"
                                      controls:PasswordBoxHelper.BoundPassword="{Binding RouterPassword, Mode=TwoWay}"
-                                     ToolTip="Пароль" />
+                                     ToolTip="Password" />
                     </Grid>
 
                     <Grid Style="{StaticResource Row}" Margin="0,14,0,7">
@@ -246,12 +246,12 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Автообновление подписок" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Subscription auto-update" Style="{StaticResource RowLabel}" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <ToggleButton Style="{StaticResource SwitchToggle}"
                                           IsChecked="{Binding AutoRefreshSubscriptions, Mode=TwoWay}" Margin="0,0,8,0" />
                             <TextBox Style="{StaticResource ModernTextBox}" Width="66"
-                                     Text="{Binding RefreshHoursText, UpdateSourceTrigger=LostFocus}" ToolTip="Часы" />
+                                     Text="{Binding RefreshHoursText, UpdateSourceTrigger=LostFocus}" ToolTip="Hours" />
                         </StackPanel>
                     </Grid>
 
@@ -276,7 +276,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Имя адаптера" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Adapter name" Style="{StaticResource RowLabel}" />
                         <TextBox Grid.Column="1" Style="{StaticResource ModernTextBox}" Width="164"
                                  Text="{Binding TunDeviceName, UpdateSourceTrigger=LostFocus}" />
                     </Grid>
@@ -285,7 +285,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Системный DNS" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="System DNS" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding TunChangeSystemDns, Mode=TwoWay}" />
                     </Grid>
@@ -299,13 +299,13 @@
                                       IsChecked="{Binding TunAllowIpv6, Mode=TwoWay}" />
                     </Grid>
                     <StackPanel Margin="0,6,0,0">
-                        <TextBlock Text="Маршруты через туннель" Style="{StaticResource FieldLabel}" />
+                        <TextBlock Text="Routes through the tunnel" Style="{StaticResource FieldLabel}" />
                         <TextBox Style="{StaticResource ModernTextBox}"
                                  Text="{Binding TunIncludedRoutes, UpdateSourceTrigger=LostFocus}"
                                  FontFamily="{DynamicResource MonoFont}" FontSize="10.5" MinHeight="32" />
                     </StackPanel>
                     <StackPanel Margin="0,8,0,0">
-                        <TextBlock Text="Исключённые маршруты" Style="{StaticResource FieldLabel}" />
+                        <TextBlock Text="Excluded routes" Style="{StaticResource FieldLabel}" />
                         <TextBox Style="{StaticResource ModernTextBox}"
                                  Text="{Binding TunExcludedRoutes, UpdateSourceTrigger=LostFocus}"
                                  FontFamily="{DynamicResource MonoFont}" FontSize="10.5" MinHeight="32" />
@@ -320,11 +320,11 @@
                         <Button Grid.Column="1" Style="{StaticResource GhostButton}" FontSize="10.5" Padding="8,4"
                                 Command="{Binding RestartElevatedCommand}"
                                 Visibility="{Binding IsElevated, Converter={StaticResource InverseBoolToVisibility}}"
-                                ToolTip="Запустить от администратора">
+                                ToolTip="Run as administrator">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE7EF;" FontFamily="{DynamicResource IconFont}" FontSize="10"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="От администратора" Margin="6,0,0,0" FontSize="10.5" />
+                                <TextBlock Text="As administrator" Margin="6,0,0,0" FontSize="10.5" />
                             </StackPanel>
                         </Button>
                     </Grid>
@@ -334,31 +334,31 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Журнал движка" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Engine log" Style="{StaticResource RowLabel}" />
                         <ComboBox Grid.Column="1" Style="{StaticResource ModernComboBox}" Width="156"
                                   SelectedIndex="{Binding LogLevelIndex}">
-                            <ComboBoxItem Content="Только ошибки" />
-                            <ComboBoxItem Content="Предупреждения" />
-                            <ComboBoxItem Content="Информация" />
-                            <ComboBoxItem Content="Отладка" />
-                            <ComboBoxItem Content="Трассировка" />
+                            <ComboBoxItem Content="Errors only" />
+                            <ComboBoxItem Content="Warnings" />
+                            <ComboBoxItem Content="Info" />
+                            <ComboBoxItem Content="Debug" />
+                            <ComboBoxItem Content="Trace" />
                         </ComboBox>
                     </Grid>
                     <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                         <Button Style="{StaticResource GhostButton}" Command="{Binding RefreshSubscriptionsCommand}"
-                                Margin="0,0,4,0" ToolTip="Обновить подписки">
+                                Margin="0,0,4,0" ToolTip="Refresh subscriptions">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE72C;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Подписки" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Subscriptions" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource GhostButton}" Foreground="{DynamicResource Danger}"
-                                Command="{Binding ResetSettingsCommand}" ToolTip="Сбросить настройки">
+                                Command="{Binding ResetSettingsCommand}" ToolTip="Reset settings">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE7A7;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            Foreground="{DynamicResource Danger}" VerticalAlignment="Center" />
-                                <TextBlock Text="Сбросить" Margin="7,0,0,0" FontSize="11.5"
+                                <TextBlock Text="Reset" Margin="7,0,0,0" FontSize="11.5"
                                            Foreground="{DynamicResource Danger}" />
                             </StackPanel>
                         </Button>
@@ -371,7 +371,7 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE7B8;" FontFamily="{DynamicResource IconFont}" FontSize="14"
                                    Foreground="{DynamicResource Primary}" VerticalAlignment="Center" />
-                        <TextBlock Text="Движок" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
+                        <TextBlock Text="Engine" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Expander.Header>
@@ -386,36 +386,36 @@
                                    HorizontalAlignment="Right" VerticalAlignment="Center" />
                     </Grid>
                     <StackPanel Margin="0,12,0,0">
-                        <TextBlock Text="Путь к trusttunnel_client.exe" Style="{StaticResource FieldLabel}" />
+                        <TextBlock Text="Path to trusttunnel_client.exe" Style="{StaticResource FieldLabel}" />
                         <TextBox Style="{StaticResource ModernTextBox}"
                                  Text="{Binding EnginePath, UpdateSourceTrigger=LostFocus}"
                                  FontFamily="{DynamicResource MonoFont}" FontSize="10.5" />
-                        <TextBlock Text="Пусто — встроенный движок рядом с приложением."
+                        <TextBlock Text="Empty — use the bundled engine next to the application."
                                    Style="{StaticResource HintText}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                         <Button Style="{StaticResource GhostButton}" Command="{Binding LocateEngineCommand}"
-                                Margin="0,0,4,0" ToolTip="Обзор">
+                                Margin="0,0,4,0" ToolTip="Browse">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE8E5;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Обзор" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Browse" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource GhostButton}" Command="{Binding CheckEngineCommand}"
-                                Margin="0,0,4,0" ToolTip="Проверить">
+                                Margin="0,0,4,0" ToolTip="Check">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE73E;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Проверить" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Check" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource SecondaryButton}" Command="{Binding DownloadEngineCommand}"
-                                Padding="13,7" ToolTip="Скачать или обновить движок">
+                                Padding="13,7" ToolTip="Download or update the engine">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE896;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Обновить" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Update" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -429,33 +429,33 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Открывать ссылки tt://" Style="{StaticResource RowLabel}" />
+                        <TextBlock Text="Open tt:// links" Style="{StaticResource RowLabel}" />
                         <ToggleButton Grid.Column="1" Style="{StaticResource SwitchToggle}"
                                       IsChecked="{Binding RegisterProtocol, Mode=TwoWay}" />
                     </Grid>
                     <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                         <Button Style="{StaticResource GhostButton}" Command="{Binding OpenDataFolderCommand}"
-                                Margin="0,0,4,0" ToolTip="Данные">
+                                Margin="0,0,4,0" ToolTip="Data">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE8B7;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Данные" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Data" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource GhostButton}" Command="{Binding OpenConfigFolderCommand}"
-                                Margin="0,0,4,0" ToolTip="Конфигурации">
+                                Margin="0,0,4,0" ToolTip="Configurations">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE8A5;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Конфигурации" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Configurations" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource GhostButton}" Command="{Binding OpenLogsFolderCommand}"
-                                ToolTip="Журналы">
+                                ToolTip="Logs">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE8A5;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Журналы" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Logs" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -467,39 +467,39 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE946;" FontFamily="{DynamicResource IconFont}" FontSize="14"
                                    Foreground="{DynamicResource Primary}" VerticalAlignment="Center" />
-                        <TextBlock Text="О программе" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
+                        <TextBlock Text="About" FontSize="13.5" FontWeight="SemiBold" Margin="10,0,0,0"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Expander.Header>
                 <StackPanel>
                     <TextBlock Text="{Binding Version}" Style="{StaticResource Caption}" />
-                    <TextBlock Text="Неофициальный Windows-клиент TrustTunnel. Транспорт — официальный TrustTunnel Client (Apache-2.0), TUN — Wintun."
+                    <TextBlock Text="Unofficial TrustTunnel Windows client. Transport — official TrustTunnel Client (Apache-2.0), TUN — Wintun."
                                Style="{StaticResource HintText}" Margin="0,7,0,0" />
                     <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                         <Button Style="{StaticResource GhostButton}" Command="{Binding OpenLinkCommand}"
                                 CommandParameter="https://github.com/TrustTunnel/TrustTunnel/blob/master/PROTOCOL.md"
-                                Margin="0,0,4,0" ToolTip="Протокол">
+                                Margin="0,0,4,0" ToolTip="Protocol">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE774;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Протокол" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Protocol" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource GhostButton}" Command="{Binding OpenLinkCommand}"
                                 CommandParameter="https://github.com/TrustTunnel/TrustTunnelClient/releases"
-                                Margin="0,0,4,0" ToolTip="Релизы клиента">
+                                Margin="0,0,4,0" ToolTip="Client releases">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE896;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Релизы" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Releases" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource GhostButton}" Command="{Binding OpenDataFolderCommand}"
-                                ToolTip="Папка установки">
+                                ToolTip="Installation folder">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE838;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="Папка" Margin="7,0,0,0" FontSize="11.5" />
+                                <TextBlock Text="Folder" Margin="7,0,0,0" FontSize="11.5" />
                             </StackPanel>
                         </Button>
                     </StackPanel>

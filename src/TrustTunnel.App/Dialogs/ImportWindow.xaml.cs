@@ -43,8 +43,8 @@ public partial class ImportWindow : Window
     {
         var dialog = new OpenFileDialog
         {
-            Title = "Выберите конфигурацию",
-            Filter = "Конфигурации (*.toml;*.json;*.txt;*.conf;*.link)|*.toml;*.json;*.txt;*.conf;*.link|Все файлы (*.*)|*.*",
+            Title = "Choose a configuration",
+            Filter = "Configurations (*.toml;*.json;*.txt;*.conf;*.link)|*.toml;*.json;*.txt;*.conf;*.link|All files (*.*)|*.*",
         };
         if (dialog.ShowDialog() != true) return;
         try
@@ -54,7 +54,7 @@ public partial class ImportWindow : Window
         catch (Exception ex)
         {
             _viewModel.Text = "";
-            MessageBox.Show(ex.Message, "Ошибка чтения", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(ex.Message, "Read error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 

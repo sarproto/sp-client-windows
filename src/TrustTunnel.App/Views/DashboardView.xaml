@@ -137,9 +137,9 @@
                                        Foreground="{DynamicResource Primary}" HorizontalAlignment="Center"
                                        VerticalAlignment="Center" />
                         </Border>
-                        <TextBlock Text="Начните с сервера" FontFamily="{DynamicResource DisplayFont}" FontSize="18"
+                        <TextBlock Text="Start with a server" FontFamily="{DynamicResource DisplayFont}" FontSize="18"
                                    FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,0" />
-                        <TextBlock Text="Добавьте ссылку tt://, файл конфигурации или подписку — остальное приложение сделает само."
+                        <TextBlock Text="Add a tt:// link, a configuration file or a subscription — the app will do the rest."
                                    Style="{StaticResource Caption}" FontSize="12" TextWrapping="Wrap"
                                    TextAlignment="Center" MaxWidth="390" Margin="0,6,0,0" />
                         <Button Style="{StaticResource PrimaryButton}" Command="{Binding OpenServersCommand}"
@@ -147,7 +147,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE710;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                            Foreground="White" VerticalAlignment="Center" />
-                                <TextBlock Text="Добавить сервер" Foreground="White" FontWeight="SemiBold"
+                                <TextBlock Text="Add server" Foreground="White" FontWeight="SemiBold"
                                            Margin="8,0,0,0" />
                             </StackPanel>
                         </Button>
@@ -189,7 +189,7 @@
                                 </Button>
 
                                 <Border Grid.Column="1" Background="{DynamicResource SurfaceAlt}" CornerRadius="8"
-                                        Padding="9,5" VerticalAlignment="Center" ToolTip="Текущий режим и протокол">
+                                        Padding="9,5" VerticalAlignment="Center" ToolTip="Current mode and protocol">
                                     <TextBlock FontSize="10" FontWeight="SemiBold"
                                                Foreground="{DynamicResource TextSecondary}">
                                         <Run Text="{Binding ModeShortText, Mode=OneWay}" />
@@ -226,9 +226,9 @@
                                     </Grid.ColumnDefinitions>
 
                                     <Button Style="{StaticResource StatCell}" Command="{Binding RefreshIpCommand}"
-                                            ToolTip="Внешний IP — нажмите, чтобы обновить">
+                                            ToolTip="External IP — click to refresh">
                                         <StackPanel>
-                                            <TextBlock Text="Внешний IP" FontSize="10"
+                                            <TextBlock Text="External IP" FontSize="10"
                                                        Foreground="{DynamicResource TextMuted}" />
                                             <TextBlock Text="{Binding ExternalIp}" FontFamily="{DynamicResource MonoFont}"
                                                        FontSize="12" FontWeight="SemiBold" Margin="0,3,0,0"
@@ -237,9 +237,9 @@
                                     </Button>
 
                                     <Button Grid.Column="1" Style="{StaticResource StatCell}"
-                                            Command="{Binding PingCommand}" ToolTip="Задержка — нажмите, чтобы измерить">
+                                            Command="{Binding PingCommand}" ToolTip="Latency — click to measure">
                                         <StackPanel>
-                                            <TextBlock Text="Задержка" FontSize="10"
+                                            <TextBlock Text="Latency" FontSize="10"
                                                        Foreground="{DynamicResource TextMuted}" />
                                             <TextBlock Text="{Binding LatencyText}" FontFamily="{DynamicResource MonoFont}"
                                                        FontSize="12" FontWeight="SemiBold" Margin="0,3,0,0" />
@@ -248,7 +248,7 @@
 
                                     <Border Grid.Column="2" Padding="10,7">
                                         <StackPanel>
-                                            <TextBlock Text="Сессия" FontSize="10"
+                                            <TextBlock Text="Session" FontSize="10"
                                                        Foreground="{DynamicResource TextMuted}" />
                                             <TextBlock Text="{Binding SessionTime}" FontFamily="{DynamicResource MonoFont}"
                                                        FontSize="12" FontWeight="SemiBold" Margin="0,3,0,0" />
@@ -264,9 +264,9 @@
                             Effect="{DynamicResource CardShadow}">
                         <StackPanel>
                             <Grid>
-                                <TextBlock Text="Трафик" FontSize="12" FontWeight="SemiBold" />
+                                <TextBlock Text="Traffic" FontSize="12" FontWeight="SemiBold" />
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="Активных соединений: " FontSize="10.5"
+                                    <TextBlock Text="Active connections: " FontSize="10.5"
                                                Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
                                     <TextBlock Text="{Binding ActiveConnections}" FontSize="10.5" FontWeight="SemiBold"
                                                Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" />
@@ -289,7 +289,7 @@
                                         <TextBlock Text="{Binding SpeedDown}" Style="{StaticResource ValueText}"
                                                    FontSize="20" />
                                         <TextBlock Style="{StaticResource Muted}" FontSize="10.5">
-                                            <Run Text="Загрузка · " />
+                                            <Run Text="Download · " />
                                             <Run Text="{Binding TotalDown, Mode=OneWay}" />
                                         </TextBlock>
                                     </StackPanel>
@@ -305,7 +305,7 @@
                                         <TextBlock Text="{Binding SpeedUp}" Style="{StaticResource ValueText}"
                                                    FontSize="20" />
                                         <TextBlock Style="{StaticResource Muted}" FontSize="10.5">
-                                            <Run Text="Отдача · " />
+                                            <Run Text="Upload · " />
                                             <Run Text="{Binding TotalUp, Mode=OneWay}" />
                                         </TextBlock>
                                     </StackPanel>

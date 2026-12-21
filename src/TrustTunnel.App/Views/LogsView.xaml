@@ -20,19 +20,19 @@
             </Grid.ColumnDefinitions>
 
             <ComboBox Style="{StaticResource ModernComboBox}" Width="122" SelectedIndex="{Binding LevelIndex}">
-                <ComboBoxItem Content="Все уровни" />
+                <ComboBoxItem Content="All levels" />
                 <ComboBoxItem Content="Debug+" />
                 <ComboBoxItem Content="Info+" />
                 <ComboBoxItem Content="Warn+" />
-                <ComboBoxItem Content="Ошибки" />
+                <ComboBoxItem Content="Errors" />
             </ComboBox>
             <ComboBox Grid.Column="1" Style="{StaticResource ModernComboBox}" Width="136" Margin="8,0,0,0"
                       SelectedIndex="{Binding SourceIndex}">
-                <ComboBoxItem Content="Все источники" />
-                <ComboBoxItem Content="Приложение" />
-                <ComboBoxItem Content="Движок" />
-                <ComboBoxItem Content="Маршрутизатор" />
-                <ComboBoxItem Content="Подписки" />
+                <ComboBoxItem Content="All sources" />
+                <ComboBoxItem Content="Application" />
+                <ComboBoxItem Content="Engine" />
+                <ComboBoxItem Content="Router" />
+                <ComboBoxItem Content="Subscriptions" />
             </ComboBox>
 
             <Border Grid.Column="2" Style="{StaticResource SearchShell}" Width="240" HorizontalAlignment="Left"
@@ -48,7 +48,7 @@
                                VerticalAlignment="Center" />
                     <TextBox Grid.Column="1" Style="{StaticResource InlineInput}"
                              Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBlock Grid.Column="1" Text="Поиск по журналу" VerticalAlignment="Center" IsHitTestVisible="False">
+                    <TextBlock Grid.Column="1" Text="Search log" VerticalAlignment="Center" IsHitTestVisible="False">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock" BasedOn="{StaticResource Muted}">
                                 <Setter Property="Visibility" Value="Collapsed" />
@@ -70,20 +70,20 @@
                 <TextBlock Text="{Binding CountText}" Style="{StaticResource Muted}" FontSize="10"
                            VerticalAlignment="Center" Margin="0,0,8,0" />
                 <ToggleButton Style="{StaticResource IconToggleButton}" Content="&#xE74B;"
-                              IsChecked="{Binding AutoScroll, Mode=TwoWay}" ToolTip="Автопрокрутка"
+                              IsChecked="{Binding AutoScroll, Mode=TwoWay}" ToolTip="Auto-scroll"
                               VerticalAlignment="Center" />
                 <Button x:Name="MoreButton" Style="{StaticResource IconButton}" Content="&#xE712;" FontSize="13"
-                        Margin="2,0,0,0" Click="More_Click" ToolTip="Ещё">
+                        Margin="2,0,0,0" Click="More_Click" ToolTip="More">
                     <Button.ContextMenu>
                         <ContextMenu>
-                            <MenuItem Header="Копировать" Command="{Binding CopyVisibleCommand}" />
-                            <MenuItem Header="Экспорт" Command="{Binding ExportCommand}" />
-                            <MenuItem Header="Открыть папку" Command="{Binding OpenFolderCommand}" />
+                            <MenuItem Header="Copy" Command="{Binding CopyVisibleCommand}" />
+                            <MenuItem Header="Export" Command="{Binding ExportCommand}" />
+                            <MenuItem Header="Open folder" Command="{Binding OpenFolderCommand}" />
                         </ContextMenu>
                     </Button.ContextMenu>
                 </Button>
                 <Button Style="{StaticResource IconButton}" Content="&#xE74D;" Foreground="{DynamicResource Danger}"
-                        Command="{Binding ClearCommand}" ToolTip="Очистить" Margin="2,0,0,0" />
+                        Command="{Binding ClearCommand}" ToolTip="Clear" Margin="2,0,0,0" />
             </StackPanel>
         </Grid>
 
@@ -157,9 +157,9 @@
                                    Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Center"
                                    VerticalAlignment="Center" />
                     </Border>
-                    <TextBlock Text="Журнал пуст" FontSize="14" FontWeight="SemiBold" Margin="0,12,0,0"
+                    <TextBlock Text="Log is empty" FontSize="14" FontWeight="SemiBold" Margin="0,12,0,0"
                                HorizontalAlignment="Center" />
-                    <TextBlock Text="Здесь появятся события подключения и сообщения движка."
+                    <TextBlock Text="Connection events and engine messages will appear here."
                                Style="{StaticResource Caption}" FontSize="11" Margin="0,4,0,0"
                                HorizontalAlignment="Center" />
                 </StackPanel>

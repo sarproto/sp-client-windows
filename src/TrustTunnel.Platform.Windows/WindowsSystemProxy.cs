@@ -33,7 +33,7 @@ public sealed class WindowsSystemProxy : ISystemProxy
     public void Enable(string hostPort, string? bypass = null)
     {
         using var key = Registry.CurrentUser.CreateSubKey(KeyPath, writable: true)
-                        ?? throw new InvalidOperationException("Не удалось открыть параметры прокси");
+                        ?? throw new InvalidOperationException("Failed to open proxy settings");
         key.SetValue("ProxyEnable", 1, RegistryValueKind.DWord);
         key.SetValue("ProxyServer", $"http={hostPort};https={hostPort};socks={hostPort}", RegistryValueKind.String);
         key.SetValue("ProxyOverride", bypass ?? DefaultBypass, RegistryValueKind.String);

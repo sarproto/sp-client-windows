@@ -66,7 +66,7 @@ public sealed class WpfShellLauncher : IShellLauncher
         }
         catch (Exception ex)
         {
-            Core.Utils.AppLog.Warn("ui", "Не удалось открыть папку: " + ex.Message);
+            Core.Utils.AppLog.Warn("ui", "Failed to open the folder: " + ex.Message);
         }
     }
 

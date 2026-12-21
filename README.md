@@ -1,230 +1,232 @@
 # TrustTunnel UI
 
-Клиент VPN-протокола **TrustTunnel** с удобным интерфейсом в духе Hiddify, детальной
-маршрутизацией в духе V2RayN и полной поддержкой протокола благодаря официальному движку TrustTunnel Client.
-Интерфейс намеренно минималистичный: на главном экране только сервер, кнопка подключения и скорость,
-а детальные параметры и служебные действия спрятаны в «Дополнительно» и меню.
+A client for the **TrustTunnel** VPN protocol with a convenient Hiddify-style interface, detailed
+V2RayN-style routing and full protocol support powered by the official TrustTunnel Client engine.
+The interface is intentionally minimal: the main screen shows only the server, the connect button and
+the current speed, while detailed parameters and service actions live under "Advanced" and the menu.
 
-В этом репозитории собрана Windows-версия (WPF). Платформенно-независимое ядро (`net10.0`) вынесено
-в общий репозиторий [ttui-client-shared](https://github.com/trusttunnel-ui/ttui-client-shared) и
-подключено git-сабмодулем `shared/`. Перенос на macOS, iOS и Android описан в
-[PORTING.md](https://github.com/trusttunnel-ui/ttui-client-shared/blob/main/docs/PORTING.md):
-переписывается только UI-голова и платформенные контракты, бизнес-логика, маршрутизация, подписки
-и ViewModels переиспользуются без изменений. Репозитории будущих портов:
+This repository contains the Windows version (WPF). The platform-independent core (`net10.0`) lives in
+the shared repository [ttui-client-shared](https://github.com/trusttunnel-ui/ttui-client-shared) and is
+connected as the `shared/` git submodule. Porting to macOS, iOS and Android is described in
+[PORTING.md](https://github.com/trusttunnel-ui/ttui-client-shared/blob/main/docs/PORTING.md): only the
+UI head and the platform contracts are rewritten; business logic, routing, subscriptions and ViewModels
+are reused unchanged. Repositories of the upcoming ports:
 [ttui-client-macos](https://github.com/trusttunnel-ui/ttui-client-macos),
 [ttui-client-android](https://github.com/trusttunnel-ui/ttui-client-android),
 [ttui-client-ios](https://github.com/trusttunnel-ui/ttui-client-ios).
 
 ![TrustTunnel UI](docs/screenshot-dark.png)
 
-## Что умеет
+## Features
 
-- **Два режима подключения**
-  - **Proxy** — официальный движок поднимает локальный SOCKS5, а встроенный маршрутизатор применяет
-    правила к каждому соединению и при необходимости включает системный прокси Windows. Порт
-    маршрутизатора одновременно работает как HTTP/HTTPS-прокси и SOCKS5, поэтому системный прокси
-    подходит для браузеров и обычных приложений. Не требует прав администратора.
-  - **TUN** — системный туннель через виртуальный адаптер Wintun: TCP, UDP и ICMP идут через VPN.
-    Требует прав администратора и использует официальный механизм split-tunneling.
-- **Полная поддержка TrustTunnel**: TCP/UDP/ICMP, HTTP/2 и HTTP/3 (QUIC), TLS-отпечатки Chrome, Chrome
+- **Two connection modes**
+  - **Proxy** — the official engine starts a local SOCKS5 listener, while the built-in router applies
+    routing rules to every connection and enables the Windows system proxy when needed. The router port
+    speaks both HTTP/HTTPS proxy and SOCKS5, so the system proxy works for browsers and regular apps.
+    No administrator rights required.
+  - **TUN** — a system tunnel through the Wintun virtual adapter: TCP, UDP and ICMP go through the VPN.
+    Requires administrator rights and uses the official split-tunneling mechanism.
+- **Full TrustTunnel support**: TCP/UDP/ICMP, HTTP/2 and HTTP/3 (QUIC), TLS fingerprints Chrome, Chrome
   Canary, Safari, Firefox, OkHttp, OpenSSL, BoringSSL, anti-DPI, post-quantum TLS, client random
-  (`prefix/mask`), client random auth key, custom SNI, pinned-сертификаты, несколько адресов endpoint,
-  DNS upstreams (plain/TCP/TLS/HTTPS/QUIC/sdns), подписки HTTPS с Basic Auth.
-- **Импорт**: `tt://?` deep-link (версии 1 и 2, включая subscription-only), TOML-конфигурации TrustTunnel
-  (client и endpoint), JSON подписки, URL подписки, файл, буфер обмена.
-- **Экспорт**: `tt://` deep-link и JSON-набор правил.
-- **Маршрутизация как в V2RayN**: упорядоченные правила по домену/поддоменам, ключевому слову, regex,
-  IP/CIDR (включая `geoip:ru`, `geoip:cn`, `geoip:private`), порту/диапазону, имени процесса и протоколу
-  TCP/UDP. Действия — через VPN, напрямую или заблокировать. Первое совпадение выигрывает; локальная сеть
-  обрабатывается отдельно. Есть проверка маршрута, быстрые наборы, импорт/экспорт.
-- **Профили и подписки**: группы, заметки, ping, автообновление подписок, шифрование паролей через DPAPI.
-- **Удобный интерфейс**: тёмная/светлая/системная тема, большой статус подключения, живой график скорости,
-  статистика, журнал с фильтрами, системный трей, автозапуск, уведомления, быстрые действия.
-- **Надёжность**: восстановление после сбоя (системный прокси, зависший движок), автопереподключение,
-  kill switch, проверка занятости портов, журналирование с ротацией.
+  (`prefix/mask`), client random auth key, custom SNI, pinned certificates, multiple endpoint addresses,
+  DNS upstreams (plain/TCP/TLS/HTTPS/QUIC/sdns), HTTPS subscriptions with Basic Auth.
+- **Import**: `tt://?` deep link (versions 1 and 2, including subscription-only), TrustTunnel TOML
+  configurations (client and endpoint), subscription JSON, subscription URL, file, clipboard.
+- **Export**: `tt://` deep link and rules JSON.
+- **V2RayN-style routing**: ordered rules by domain/subdomains, keyword, regex, IP/CIDR (including
+  `geoip:ru`, `geoip:cn`, `geoip:private`), port/range, process name and TCP/UDP protocol. Actions are
+  VPN, direct or block. First match wins; the local network is handled separately. Includes route
+  checking, quick presets and import/export.
+- **Profiles and subscriptions**: groups, notes, ping, subscription auto-update, password encryption
+  via DPAPI.
+- **Convenient UI**: dark/light/system theme, large connection status, live speed chart, statistics,
+  filterable log, system tray, autostart, notifications, quick actions.
+- **Reliability**: crash recovery (system proxy, hung engine), auto-reconnect, kill switch, port
+  availability checks, rotating logs.
 
-## Скриншоты
+## Screenshots
 
-| Главная | Подключено | Светлая тема |
+| Home | Connected | Light theme |
 | --- | --- | --- |
 | ![](docs/screenshot-dark.png) | ![](docs/screenshot-connected.png) | ![](docs/screenshot-light.png) |
 
-| Серверы | Маршрутизация | Журнал |
+| Servers | Routing | Logs |
 | --- | --- | --- |
 | ![](docs/screenshot-servers.png) | ![](docs/screenshot-routing.png) | ![](docs/screenshot-logs.png) |
 
-## Быстрый старт
+## Quick start
 
-1. Соберите проект (см. ниже): self-contained сборка появится в `publish\TrustTunnelUI.exe`.
-2. Запустите приложение. Движок `trusttunnel_client.exe` и `wintun.dll` лежат в `third_party\trusttunnel`
-   и копируются в папку `engine` рядом с приложением; при необходимости его можно скачать заново
-   в **Настройки → Движок**.
-3. Добавьте сервер:
-   - **Из ссылки tt://** — вставьте deep-link, выданный endpoint;
-   - **Из файла** — TOML-конфигурация клиента или endpoint;
-   - **Подписка по URL** — `https://user:pass@vpn.example.com/subscription`;
-   - **Вручную** — hostname, адреса, логин, пароль и параметры TLS.
-4. Нажмите **Подключить**. В Proxy-режиме системный прокси включается автоматически; в TUN-режиме
-   приложение попросит перезапуск от администратора.
-5. Настройте правила на странице **Маршрутизация**. В Proxy-режиме они применяются мгновенно; в TUN —
-   компилируются в исключения официального движка (домены, IP/CIDR, порты).
+1. Build the project (see below): the self-contained build will appear in `publish\TrustTunnelUI.exe`.
+2. Run the app. The `trusttunnel_client.exe` engine and `wintun.dll` live in `third_party\trusttunnel`
+   and are copied to the `engine` folder next to the application; the engine can also be downloaded
+   again in **Settings → Engine**.
+3. Add a server:
+   - **From a tt:// link** — paste the deep link issued by the endpoint;
+   - **From a file** — a client or endpoint TOML configuration;
+   - **Subscription URL** — `https://user:pass@vpn.example.com/subscription`;
+   - **Manually** — hostname, addresses, username, password and TLS parameters.
+4. Click **Connect**. In Proxy mode the system proxy is enabled automatically; in TUN mode the app asks
+   to restart with administrator rights.
+5. Configure rules on the **Routing** page. In Proxy mode they apply instantly; in TUN mode they are
+   compiled into the official engine exclusions (domains, IP/CIDR, ports).
 
-## Режимы
+## Modes
 
-### Proxy (по умолчанию)
+### Proxy (default)
 
 ```text
-Приложение/браузер → системный прокси 127.0.0.1:10808 (HTTP + SOCKS5)
-                    → смешанный маршрутизатор TrustTunnel UI (правила)
-                    → SOCKS5 официального движка 127.0.0.1:10809
-                    → TrustTunnel endpoint (HTTP/2/3, TLS)
+App/browser → system proxy 127.0.0.1:10808 (HTTP + SOCKS5)
+            → TrustTunnel UI mixed router (rules)
+            → official engine SOCKS5 127.0.0.1:10809
+            → TrustTunnel endpoint (HTTP/2/3, TLS)
 ```
 
-Плюсы: не нужны права администратора, работают все правила (домены, процессы, блокировки), мгновенное
-применение изменений. Порт маршрутизатора принимает и HTTP/HTTPS (CONNECT), и SOCKS5, поэтому системный
-прокси Windows работает с браузерами и большинством приложений без дополнительной настройки.
-Ограничение: системный прокси используют не все программы; для игр, QUIC и системного UDP нужен TUN.
+Pros: no administrator rights needed, all rules work (domains, processes, blocking), changes apply
+instantly. The router port accepts both HTTP/HTTPS (CONNECT) and SOCKS5, so the Windows system proxy
+works with browsers and most applications without extra configuration.
+Limitation: not every program uses the system proxy; games, QUIC and system UDP need TUN.
 
 ### TUN
 
-Официальный движок создаёт адаптер Wintun, настраивает маршруты и DNS. Поддерживаются HTTP/2 и HTTP/3,
-TCP/UDP/ICMP, kill switch, split-tunneling через exclusions. Правила процессов/regex/блокировки в этом
-режиме недоступны — интерфейс предупреждает об этом.
+The official engine creates a Wintun adapter and configures routes and DNS. HTTP/2 and HTTP/3,
+TCP/UDP/ICMP, kill switch and split-tunneling via exclusions are supported. Process/regex/block rules
+are not available in this mode — the UI warns about it.
 
-## Маршрутизация
+## Routing
 
-Правила проверяются сверху вниз, первое совпадение определяет действие. Поддерживаются:
+Rules are checked top to bottom; the first match decides the action. Supported:
 
-| Тип | Пример | Примечание |
+| Type | Example | Notes |
 | --- | --- | --- |
-| Домен и поддомены | `example.com, *.example.net` | `example.com` включает поддомены |
-| Ключевое слово | `tiktok` | подстрока в домене |
-| Regex | `^ads\..*\.com$` | .NET regex, таймаут 250 мс |
-| IP / CIDR | `10.0.0.0/8, geoip:ru` | IPv4/IPv6, встроенные списки RU/CN/private |
-| Порт | `443, 8000-8100` | TCP/UDP фильтр отдельно |
-| Процесс | `chrome, qbit*` | определяется по владельцу соединения |
+| Domain and subdomains | `example.com, *.example.net` | `example.com` includes subdomains |
+| Keyword | `tiktok` | substring in the domain |
+| Regex | `^ads\..*\.com$` | .NET regex, 250 ms timeout |
+| IP / CIDR | `10.0.0.0/8, geoip:ru` | IPv4/IPv6, built-in RU/CN/private lists |
+| Port | `443, 8000-8100` | TCP/UDP filter separately |
+| Process | `chrome, qbit*` | resolved from the connection owner |
 
-Действия: **через VPN**, **напрямую**, **заблокировать**. Есть готовые наборы: «Всё через VPN», «Только
-выбранные сайты», «Российские сайты напрямую», «Соцсети через VPN», «Блокировать рекламу», «Блокировать
-QUIC», «Локальная сеть», «Торренты напрямую», «Telegram напрямую».
+Actions: **VPN**, **direct**, **block**. Ready-made presets: "Everything via VPN", "Selected sites
+only", "Russian sites direct", "Social networks via VPN", "Block ads", "Block QUIC", "Local network",
+"Torrents direct", "Telegram direct".
 
-> IP/CIDR-правила в Proxy-режиме срабатывают, когда приложение передаёт прокси IP-адрес. Если приложение
-> отправляет домен, используйте доменные правила — локальный DNS-резолв не выполняется, чтобы не допускать
-> утечек. В TUN-режиме IP-правила обрабатываются официальным движком на уровне маршрутов.
+> IP/CIDR rules in Proxy mode trigger when the application sends an IP address to the proxy. If the
+> application sends a domain, use domain rules — local DNS resolution is not performed to avoid leaks.
+> In TUN mode IP rules are handled by the official engine at the routing level.
 
-> В TUN-режиме официальный движок понимает только домены, IP/CIDR и порты. Остальные правила
-> пропускаются с предупреждением; для полного набора используйте Proxy-режим.
+> In TUN mode the official engine understands only domains, IP/CIDR and ports. Other rules are skipped
+> with a warning; use Proxy mode for the full rule set.
 
-## Конфигурация и хранение
+## Configuration and storage
 
-Все данные находятся в `%LocalAppData%\TrustTunnelUI` (каталог можно переопределить переменной
-окружения `TRUSTTUNNELUI_HOME`, а имя single-instance mutex/канала — переменной
-`TRUSTTUNNELUI_INSTANCE`, например для автоматизации или изолированного запуска):
+All data lives in `%LocalAppData%\TrustTunnelUI` (the directory can be overridden with the
+`TRUSTTUNNELUI_HOME` environment variable, and the single-instance mutex/pipe name with
+`TRUSTTUNNELUI_INSTANCE`, for example for automation or isolated runs):
 
-- `settings.json` — настройки приложения;
-- `profiles.json` — серверы; пароли и URL подписок зашифрованы Windows DPAPI (текущий пользователь);
-- `routing.json` — правила;
-- `runtime\` — временные TOML-конфигурации движка;
-- `logs\` — журналы с ротацией;
-- `engine\` — загруженный движок (используется, если встроенный недоступен).
+- `settings.json` — application settings;
+- `profiles.json` — servers; passwords and subscription URLs are encrypted with Windows DPAPI (current user);
+- `routing.json` — rules;
+- `runtime\` — temporary engine TOML configurations;
+- `logs\` — rotating logs;
+- `engine\` — downloaded engine (used when the bundled one is unavailable).
 
-Формат JSON одинаков для всех платформ; на macOS/iOS/Android вместо DPAPI используется Keychain или
-Android Keystore (см. `ISecretProtector` в
+The JSON format is the same on every platform; macOS/iOS/Android use Keychain or Android Keystore
+instead of DPAPI (see `ISecretProtector` in
 [PORTING.md](https://github.com/trusttunnel-ui/ttui-client-shared/blob/main/docs/PORTING.md)).
 
-## Сборка
+## Build
 
-Требования: Windows 10/11 x64, .NET SDK 10 или 11. Общий код подключается git-сабмодулем `shared/`.
+Requirements: Windows 10/11 x64, .NET SDK 10 or 11. The shared code is connected as the `shared/` git submodule.
 
 ```powershell
 git clone --recursive https://github.com/trusttunnel-ui/ttui-client-windows.git
 cd ttui-client-windows
-# если репозиторий уже склонирован без --recursive:
+# if the repository was cloned without --recursive:
 git submodule update --init --recursive
 
 dotnet build TrustTunnelUI.slnx -c Release
 dotnet run --project src\TrustTunnel.App -c Release
 ```
 
-Публикация (self-contained, не требует установленного .NET на целевой машине):
+Publishing (self-contained, no .NET installation required on the target machine):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\publish.ps1
 ```
 
-Или вручную:
+Or manually:
 
 ```powershell
 dotnet publish src\TrustTunnel.App\TrustTunnel.App.csproj -c Release -r win-x64 --self-contained true -o publish
 ```
 
-В `publish` попадут exe, зависимости .NET, папка `engine` с официальным клиентом и `wintun.dll`.
-Если папка `engine` отсутствует, выполните `scripts\fetch-engine.ps1`, чтобы скачать официальный
-TrustTunnel Client.
+`publish` will contain the exe, the .NET runtime dependencies and the `engine` folder with the official
+client and `wintun.dll`. If the `engine` folder is missing, run `scripts\fetch-engine.ps1` to download
+the official TrustTunnel Client.
 
-## Тесты
+## Tests
 
 ```powershell
 dotnet test TrustTunnelUI.slnx
 ```
 
-Здесь лежат Windows-специфичные тесты: шифрование DPAPI (`SecretProtectorTests`), системный прокси
-WinINet (`SystemProxyTests`) и дымовой запуск официального движка из `third_party\trusttunnel`
-(`EngineSmokeTests`).
+This repository contains the Windows-specific tests: DPAPI encryption (`SecretProtectorTests`), the
+WinINet system proxy (`SystemProxyTests`) and a smoke start of the official engine from
+`third_party\trusttunnel` (`EngineSmokeTests`).
 
-Портируемое ядро, deep-link (обе версии, сертификаты, DNS, TLS-профили), импорт TOML, подписки,
-правила маршрутизации, компиляция исключений TUN, смешанный HTTP/SOCKS5-маршрутизатор
-(proxy/direct/block, HTTP CONNECT, HTTP GET, UDP), портируемый `ConnectionController` и ViewModels
-на полностью in-memory платформах (`TestDoubles.cs` / `TestHarness`), сквозной запуск
-`DesktopVpnBackend` с тестовым движком и роутером, а также отсутствие WPF/WinForms/Windows-адаптеров
-в портируемых сборках (`ArchitectureTests.cs`) проверяются тестами в репозитории
+The portable core, deep links (both versions, certificates, DNS, TLS profiles), TOML import,
+subscriptions, routing rules, TUN exclusion compilation, the mixed HTTP/SOCKS5 router
+(proxy/direct/block, HTTP CONNECT, HTTP GET, UDP), the portable `ConnectionController` and ViewModels
+on fully in-memory platforms (`TestDoubles.cs` / `TestHarness`), the end-to-end `DesktopVpnBackend`
+start with the fake engine and router, and the absence of WPF/WinForms/Windows adapters in the portable
+assemblies (`ArchitectureTests.cs`) are covered by the tests in
 [ttui-client-shared](https://github.com/trusttunnel-ui/ttui-client-shared)
-(`dotnet test TrustTunnel.Shared.slnx`, 75 тестов). Там же в `tests\TrustTunnel.FakeEngine` лежит
-небольшой стенд-движок для проверки без реального сервера — он не используется в собранном приложении.
+(`dotnet test TrustTunnel.Shared.slnx`, 75 tests). Its `tests\TrustTunnel.FakeEngine` is a small fake
+engine for testing without a real server — it is not used in the shipped application.
 
-## Архитектура
+## Architecture
 
 ```text
-UI-голова (переписывается под платформу)
-  TrustTunnel.App (WPF, net10.0-windows) ── XAML-экраны, темы, трей, WPF-диалоги, composition root
+UI head (rewritten per platform)
+  TrustTunnel.App (WPF, net10.0-windows) ── XAML screens, themes, tray, WPF dialogs, composition root
         │
-Портируемый слой (обычные библиотеки net10.0)
-  TrustTunnel.Presentation ── ViewModels, команды, контракты UI-сервисов, PresentationServices
-  TrustTunnel.AppLogic     ── ConnectionController: сессия, прокси, автопереподключение, подписки
-  TrustTunnel.Desktop      ── DesktopVpnBackend: движок + локальный роутер (десктопный backend)
-  TrustTunnel.Engine       ── поиск/загрузка/запуск официального движка, разбор логов
-  TrustTunnel.Routing      ── смешанный HTTP/SOCKS5-сервер, правила, UDP relay, статистика
-  TrustTunnel.Core         ── модели, deep-link, TOML, подписки, хранилища и контракты платформы
+Portable layer (plain net10.0 libraries)
+  TrustTunnel.Presentation ── ViewModels, commands, UI service contracts, PresentationServices
+  TrustTunnel.AppLogic     ── ConnectionController: session, proxy, auto-reconnect, subscriptions
+  TrustTunnel.Desktop      ── DesktopVpnBackend: engine + local router (desktop backend)
+  TrustTunnel.Engine       ── official engine discovery/download/launch, log parsing
+  TrustTunnel.Routing      ── mixed HTTP/SOCKS5 server, rules, UDP relay, statistics
+  TrustTunnel.Core         ── models, deep links, TOML, subscriptions, stores and platform contracts
         │
-Платформенные адаптеры
-  TrustTunnel.Platform.Windows (net10.0-windows) ── DPAPI, WinINet, UAC, Registry, Wintun, PID процессов
-  будущие: Platform.Mac / Platform.iOS / Platform.Android + UI-голова на MAUI/Avalonia/SwiftUI/Compose
+Platform adapters
+  TrustTunnel.Platform.Windows (net10.0-windows) ── DPAPI, WinINet, UAC, Registry, Wintun, process PID lookup
+  upcoming: Platform.Mac / Platform.iOS / Platform.Android + UI head on MAUI/Avalonia/SwiftUI/Compose
 ```
 
-Проекты портируемого слоя лежат в сабмодуле `shared\src` (репозиторий `ttui-client-shared`).
+The portable layer projects live in the `shared\src` submodule (the `ttui-client-shared` repository).
 
-Ключевая граница — `IVpnBackend`/`IVpnSession`: `ConnectionController` не знает, как именно поднимается
-VPN. На десктопе это `DesktopVpnBackend` (официальный движок + роутер), на iOS/Android его заменяет
-реализация поверх `NEPacketTunnelProvider`/`VpnService` со встроенной библиотекой TrustTunnel.
-Остальные платформенные операции (секреты, системный прокси, права, автозапуск, `tt://`, процессы,
-трафик TUN, диалоги, буфер обмена, темы) вынесены в контракты из `TrustTunnel.Core.Platform` и
-`TrustTunnel.Presentation.Services`. Подробная карта контрактов, таблица соответствий для macOS/iOS/Android
-и пошаговый чек-лист порта — в [docs/PORTING.md](docs/PORTING.md).
+The key boundary is `IVpnBackend`/`IVpnSession`: `ConnectionController` does not know how the VPN is
+brought up. On desktop it is `DesktopVpnBackend` (official engine + router); on iOS/Android it is
+replaced by an implementation on top of `NEPacketTunnelProvider`/`VpnService` with the embedded
+TrustTunnel library. All other platform operations (secrets, system proxy, privileges, autostart,
+`tt://`, processes, TUN traffic, dialogs, clipboard, themes) are isolated behind contracts from
+`TrustTunnel.Core.Platform` and `TrustTunnel.Presentation.Services`. The detailed contract map, the
+macOS/iOS/Android mapping table and the step-by-step porting checklist are in
+[PORTING.md](https://github.com/trusttunnel-ui/ttui-client-shared/blob/main/docs/PORTING.md).
 
-Официальный движок — [TrustTunnel Client](https://github.com/TrustTunnel/TrustTunnelClient) (Apache-2.0).
-Он обеспечивает транспорт и полную поддержку протокола, а приложение управляет конфигурацией,
-маршрутизацией и системной интеграцией.
+The official engine is [TrustTunnel Client](https://github.com/TrustTunnel/TrustTunnelClient) (Apache-2.0).
+It provides the transport and full protocol support, while the application manages configuration,
+routing and system integration.
 
-## Ограничения
+## Limitations
 
-- TUN-режим требует прав администратора и свободного адаптера Wintun.
-- Правила процессов, regex и блокировки в TUN-режиме не поддерживаются движком (используйте Proxy).
-- В Proxy-режиме системный прокси влияет только на программы, использующие WinINet/системные настройки;
-  для остальных укажите SOCKS5 `127.0.0.1:10808` вручную.
-- HTTP/3 (QUIC) включается в профиле; если сеть блокирует UDP, используйте HTTP/2.
-- Приложение неофициальное; протокол и движок принадлежат проекту TrustTunnel.
+- TUN mode requires administrator rights and a free Wintun adapter.
+- Process, regex and block rules are not supported by the engine in TUN mode (use Proxy).
+- In Proxy mode the system proxy only affects programs that use WinINet/system settings; for others,
+  set SOCKS5 `127.0.0.1:10808` manually.
+- HTTP/3 (QUIC) is enabled per profile; if the network blocks UDP, use HTTP/2.
+- This application is unofficial; the protocol and engine belong to the TrustTunnel project.
 
-## Лицензия
+## License
 
-Код приложения — MIT. Официальный движок — Apache-2.0, Wintun — собственная лицензия WireGuard.
-См. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The application code is MIT. The official engine is Apache-2.0, Wintun uses its own WireGuard license.
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

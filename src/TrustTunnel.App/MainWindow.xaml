@@ -39,14 +39,14 @@
                         <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
                             <TextBlock Text="TrustTunnel" FontFamily="{DynamicResource DisplayFont}" FontSize="14"
                                        FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
-                            <TextBlock Text="VPN-клиент" FontSize="10" Foreground="{DynamicResource TextMuted}"
+                            <TextBlock Text="VPN client" FontSize="10" Foreground="{DynamicResource TextMuted}"
                                        Margin="0,1,0,0" />
                         </StackPanel>
                     </StackPanel>
 
                     <!-- Navigation -->
                     <StackPanel Grid.Row="1" Margin="0,26,0,0">
-                        <TextBlock Text="Меню" FontSize="10" FontWeight="SemiBold"
+                        <TextBlock Text="Menu" FontSize="10" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextMuted}" Margin="11,0,0,8" />
                         <ListBox x:Name="NavList" Style="{StaticResource NavList}"
                                  ItemsSource="{Binding NavItems}"
@@ -55,7 +55,7 @@
 
                     <!-- Connection state / server shortcut -->
                     <Button Grid.Row="2" Style="{StaticResource SidebarStatusButton}" Click="Status_Click"
-                            ToolTip="Открыть главную">
+                            ToolTip="Open Home">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -111,11 +111,11 @@
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource WindowButton}" Content="&#xE921;" Click="Minimize_Click"
-                                ToolTip="Свернуть" />
+                                ToolTip="Minimize" />
                         <Button x:Name="MaximizeButton" Style="{StaticResource WindowButton}" Content="&#xE922;"
-                                Click="Maximize_Click" ToolTip="Развернуть" />
+                                Click="Maximize_Click" ToolTip="Maximize" />
                         <Button Style="{StaticResource WindowCloseButton}" Content="&#xE8BB;" Click="Close_Click"
-                                ToolTip="Закрыть" />
+                                ToolTip="Close" />
                     </StackPanel>
                 </Grid>
 

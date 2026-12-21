@@ -27,7 +27,7 @@
                                FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" />
                 </StackPanel>
                 <Button Style="{StaticResource WindowCloseButton}" Content="&#xE8BB;" Width="38" Height="30"
-                        HorizontalAlignment="Right" Margin="0,0,10,0" Click="Cancel_Click" ToolTip="Закрыть" />
+                        HorizontalAlignment="Right" Margin="0,0,10,0" Click="Cancel_Click" ToolTip="Close" />
             </Grid>
 
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
@@ -36,7 +36,7 @@
                     <StackPanel Orientation="Horizontal" Margin="2,0,0,10">
                         <TextBlock Text="&#xE705;" FontFamily="{DynamicResource IconFont}" FontSize="13"
                                    Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
-                        <TextBlock Text="Подключение" Style="{StaticResource SectionTitle}" FontSize="13.5"
+                        <TextBlock Text="Connection" Style="{StaticResource SectionTitle}" FontSize="13.5"
                                    Margin="8,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
 
@@ -46,11 +46,11 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,8,0">
-                            <TextBlock Text="Название" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="Name" Style="{StaticResource FieldLabel}" />
                             <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                            <TextBlock Text="Группа" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="Group" Style="{StaticResource FieldLabel}" />
                             <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding Group, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                     </Grid>
@@ -65,7 +65,7 @@
                             <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding Hostname, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                            <TextBlock Text="Пользователь" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="Username" Style="{StaticResource FieldLabel}" />
                             <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                     </Grid>
@@ -76,26 +76,26 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,8,0">
-                            <TextBlock Text="Пароль" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="Password" Style="{StaticResource FieldLabel}" />
                             <PasswordBox Style="{StaticResource ModernPasswordBox}"
                                          controls:PasswordBoxHelper.BoundPassword="{Binding Password, Mode=TwoWay}" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                            <TextBlock Text="Протокол" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="Protocol" Style="{StaticResource FieldLabel}" />
                             <ComboBox Style="{StaticResource ModernComboBox}" ItemsSource="{Binding ProtocolOptions}"
                                       SelectedIndex="{Binding ProtocolIndex}" />
                         </StackPanel>
                     </Grid>
 
                     <StackPanel Margin="0,10,0,0">
-                        <TextBlock Text="Адреса — по одному в строке" Style="{StaticResource FieldLabel}" />
+                        <TextBlock Text="Addresses — one per line" Style="{StaticResource FieldLabel}" />
                         <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding AddressesText, UpdateSourceTrigger=PropertyChanged}"
                                  AcceptsReturn="True" Height="66" VerticalContentAlignment="Top" TextWrapping="NoWrap"
                                  FontFamily="{DynamicResource MonoFont}" FontSize="11.5" />
                     </StackPanel>
 
                     <StackPanel Margin="0,10,0,0">
-                        <TextBlock Text="Подписка" Style="{StaticResource FieldLabel}" />
+                        <TextBlock Text="Subscription" Style="{StaticResource FieldLabel}" />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -106,11 +106,11 @@
                                      ToolTip="https://user:pass@vpn.example.com/subscription" />
                             <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
                                     Command="{Binding RefreshSubscriptionCommand}" Padding="13,8"
-                                    ToolTip="Загрузить подписку">
+                                    ToolTip="Load subscription">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE72C;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                                VerticalAlignment="Center" />
-                                    <TextBlock Text="Загрузить" Margin="7,0,0,0" FontSize="11.5" />
+                                    <TextBlock Text="Load" Margin="7,0,0,0" FontSize="11.5" />
                                 </StackPanel>
                             </Button>
                         </Grid>
@@ -124,7 +124,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE713;" FontFamily="{DynamicResource IconFont}" FontSize="13"
                                            Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
-                                <TextBlock Text="Дополнительно" FontSize="13" FontWeight="SemiBold" Margin="8,0,0,0"
+                                <TextBlock Text="Advanced" FontSize="13" FontWeight="SemiBold" Margin="8,0,0,0"
                                            VerticalAlignment="Center" />
                             </StackPanel>
                         </Expander.Header>
@@ -135,7 +135,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Margin="0,0,8,0">
-                                    <TextBlock Text="TLS-отпечаток" Style="{StaticResource FieldLabel}" />
+                                    <TextBlock Text="TLS fingerprint" Style="{StaticResource FieldLabel}" />
                                     <ComboBox Style="{StaticResource ModernComboBox}" ItemsSource="{Binding TlsProfileOptions}"
                                               SelectedIndex="{Binding TlsProfileIndex}" />
                                 </StackPanel>
@@ -162,7 +162,7 @@
                                                   Margin="0,6,0,0" IsChecked="{Binding AntiDpi, Mode=TwoWay}" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="Без проверки сертификата" FontSize="11"
+                                    <TextBlock Text="Skip certificate verification" FontSize="11"
                                                Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" />
                                     <ToggleButton Style="{StaticResource SwitchToggle}" HorizontalAlignment="Left"
                                                   Margin="0,6,0,0" IsChecked="{Binding SkipVerification, Mode=TwoWay}" />
@@ -201,7 +201,7 @@
                             </StackPanel>
 
                             <StackPanel Margin="0,10,0,0">
-                                <TextBlock Text="Заметки" Style="{StaticResource FieldLabel}" />
+                                <TextBlock Text="Notes" Style="{StaticResource FieldLabel}" />
                                 <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"
                                          AcceptsReturn="True" Height="46" VerticalContentAlignment="Top" TextWrapping="Wrap" />
                             </StackPanel>
@@ -225,17 +225,17 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="&#xE72E;" FontFamily="{DynamicResource IconFont}" FontSize="10"
                                Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
-                    <TextBlock Text="Пароль шифруется DPAPI" Style="{StaticResource Muted}" FontSize="10"
+                    <TextBlock Text="Password is encrypted with DPAPI" Style="{StaticResource Muted}" FontSize="10"
                                Margin="6,0,0,0" VerticalAlignment="Center" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button Content="Отмена" Style="{StaticResource SecondaryButton}" MinWidth="90"
+                    <Button Content="Cancel" Style="{StaticResource SecondaryButton}" MinWidth="90"
                             Click="Cancel_Click" Margin="0,0,8,0" />
                     <Button Style="{StaticResource PrimaryButton}" MinWidth="116" Click="Save_Click" IsDefault="True">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE74E;" FontFamily="{DynamicResource IconFont}" FontSize="11"
                                        Foreground="White" VerticalAlignment="Center" />
-                            <TextBlock Text="Сохранить" Foreground="White" Margin="7,0,0,0" FontSize="12" />
+                            <TextBlock Text="Save" Foreground="White" Margin="7,0,0,0" FontSize="12" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
