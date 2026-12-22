@@ -105,8 +105,11 @@
                 <!-- First run: clear headline + Paste link pill -->
                 <StackPanel HorizontalAlignment="Center"
                             Visibility="{Binding HasProfile, Converter={StaticResource InverseBoolToVisibility}}">
-                    <TextBlock Text="Add a server" FontSize="20" FontWeight="SemiBold"
+                    <TextBlock Text="{Binding HeroTitle}" FontSize="20" FontWeight="SemiBold"
                                HorizontalAlignment="Center" Foreground="{DynamicResource TextPrimary}" />
+                    <TextBlock Text="{Binding HeroHint}" FontSize="12" Foreground="{DynamicResource TextMuted}"
+                               TextAlignment="Center" TextWrapping="Wrap" MaxWidth="320"
+                               HorizontalAlignment="Center" Margin="0,4,0,0" />
                     <Button Cursor="Hand" Margin="0,12,0,0" Click="PasteLink_Click"
                             Background="Transparent" BorderThickness="0" HorizontalAlignment="Center">
                         <Button.Template>
