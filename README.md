@@ -226,6 +226,15 @@ routing and system integration.
 - HTTP/3 (QUIC) is enabled per profile; if the network blocks UDP, use HTTP/2.
 - This application is unofficial; the protocol and engine belong to the TrustTunnel project.
 
+## Installation
+
+The release zip is a self-contained portable bundle (no .NET installation required):
+
+1. Extract the whole archive to a writable folder (do not run the exe from inside the zip).
+2. Run `TrustTunnelUI.exe`. The build is currently unsigned, so SmartScreen may show
+   «Windows protected your PC» — choose **More info → Run anyway**.
+3. TUN mode asks for administrator rights and needs the bundled Wintun driver.
+
 ## License
 
 The application code is MIT. The official engine is Apache-2.0, Wintun uses its own WireGuard license.
