@@ -229,3 +229,100 @@ public sealed class IndexConverter : IValueConverter
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();
 }
+
+public sealed class PingQualityToBrushConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        var key = (value as string) switch
+        {
+            "good" => "Success",
+            "ok" => "Warning",
+            "slow" => "Danger",
+            _ => "TextMuted",
+        };
+        return Application.Current.TryFindResource(key) ?? Brushes.Gray;
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+public sealed class PingQualityToSoftBrushConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        var key = (value as string) switch
+        {
+            "good" => "SuccessSoft",
+            "ok" => "WarningSoft",
+            "slow" => "DangerSoft",
+            _ => "SurfaceAlt",
+        };
+        return Application.Current.TryFindResource(key) ?? Brushes.Transparent;
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+public sealed class StateToFriendlyGlyphConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value switch
+        {
+            ConnectionState.Connected => "\uE83D",    // Shield checkmark / protected
+            ConnectionState.Connecting => "\uE895",   // Sync
+            ConnectionState.Reconnecting => "\uE895", // Sync
+            ConnectionState.Disconnecting => "\uE7E8",// Power
+            ConnectionState.Error => "\uE7BA",        // Warning
+            _ => "\uE7E8",                            // Power
+        };
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+public sealed class NavGroupHeaderVisibilityConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        string.Equals(value as string, "routing", StringComparison.OrdinalIgnoreCase)
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+public sealed class EqualToBoolConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        string.Equals(value?.ToString(), parameter?.ToString(), StringComparison.OrdinalIgnoreCase);
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+public sealed class PositiveIntToVisibilityConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value is int n && n > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+public sealed class RuleActionToGlyphConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value switch
+        {
+            RuleAction.Proxy => "\uE83D",   // Shield
+            RuleAction.Direct => "\uE774",  // Globe
+            RuleAction.Block => "\uE711",   // Block/Cancel
+            _ => "\uE83D",
+        };
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}

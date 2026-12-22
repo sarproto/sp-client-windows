@@ -27,6 +27,13 @@
             <conv:LogLevelTextConverter x:Key="LogLevelText" />
             <conv:InitialConverter x:Key="Initial" />
             <conv:BytesConverter x:Key="Bytes" />
+            <conv:PingQualityToBrushConverter x:Key="PingQualityToBrush" />
+            <conv:PingQualityToSoftBrushConverter x:Key="PingQualityToSoftBrush" />
+            <conv:StateToFriendlyGlyphConverter x:Key="StateToFriendlyGlyph" />
+            <conv:NavGroupHeaderVisibilityConverter x:Key="NavGroupHeaderVisibility" />
+            <conv:EqualToBoolConverter x:Key="EqualToBool" />
+            <conv:PositiveIntToVisibilityConverter x:Key="PositiveIntToVisibility" />
+            <conv:RuleActionToGlyphConverter x:Key="RuleActionToGlyph" />
 
             <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
                 <views:DashboardView />

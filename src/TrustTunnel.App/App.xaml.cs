@@ -23,6 +23,9 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        System.Windows.Media.Animation.Timeline.DesiredFrameRateProperty.OverrideMetadata(
+            typeof(System.Windows.Media.Animation.Timeline),
+            new FrameworkPropertyMetadata { DefaultValue = 120 });
         AppServices.Initialize();
         var settings = AppServices.State.Settings;
         AppLog.MinimumLevel = settings.LogLevel switch

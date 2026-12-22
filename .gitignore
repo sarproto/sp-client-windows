@@ -1,10 +1,16 @@
 bin/
 obj/
-publish/
+publish*/
 .vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
 *.user
 *.suo
 TestResults/
 artifacts/
+*.trx
+*.pdb
 *.tmp
 *.log

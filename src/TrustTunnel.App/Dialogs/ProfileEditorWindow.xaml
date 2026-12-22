@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:TrustTunnel.App.Controls"
         xmlns:conv="clr-namespace:TrustTunnel.App.Converters"
-        Style="{StaticResource DialogWindow}" Width="700" Height="660" MinHeight="580"
+        Style="{StaticResource DialogWindow}" Width="460" Height="640" MinHeight="520"
         WindowStartupLocation="CenterOwner" Title="{Binding Title}">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
@@ -119,7 +119,7 @@
                                    Foreground="{DynamicResource Success}" />
                     </StackPanel>
 
-                    <Expander Style="{StaticResource SectionExpander}" Margin="0,14,0,0">
+                    <Expander Style="{StaticResource SectionExpander}" Background="{DynamicResource GlassSurface}" Margin="0,14,0,0">
                         <Expander.Header>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE713;" FontFamily="{DynamicResource IconFont}" FontSize="13"
@@ -221,11 +221,11 @@
                 </StackPanel>
             </ScrollViewer>
 
-            <Grid Grid.Row="2" Margin="24,0">
+            <Grid Grid.Row="2" Margin="20,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="&#xE72E;" FontFamily="{DynamicResource IconFont}" FontSize="10"
                                Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
-                    <TextBlock Text="Password is encrypted with DPAPI" Style="{StaticResource Muted}" FontSize="10"
+                    <TextBlock Text="DPAPI encrypted" Style="{StaticResource Muted}" FontSize="10"
                                Margin="6,0,0,0" VerticalAlignment="Center" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">

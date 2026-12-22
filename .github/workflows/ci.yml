@@ -51,13 +51,18 @@ jobs:
       - name: Package build artifact
         run: |
           New-Item -ItemType Directory -Force artifacts | Out-Null
-          Compress-Archive -Path publish\* -DestinationPath artifacts\ttui-client-windows-win-x64.zip -Force
+          $zip = "artifacts\ttui-client-windows-win-x64.zip"
+          Compress-Archive -Path publish\* -DestinationPath $zip -Force
+          $hash = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
+          "$hash  ttui-client-windows-win-x64.zip" | Set-Content -Encoding ascii -NoNewline "artifacts\SHA256SUMS.txt"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: ttui-client-windows-win-x64
-          path: artifacts/ttui-client-windows-win-x64.zip
+          path: |
+            artifacts/ttui-client-windows-win-x64.zip
+            artifacts/SHA256SUMS.txt
           if-no-files-found: error
 
       - name: Upload test results
@@ -77,7 +82,7 @@ jobs:
           SHA: ${{ github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: >-
-          gh release create "$env:TAG" artifacts\ttui-client-windows-win-x64.zip
+          gh release create "$env:TAG" artifacts\ttui-client-windows-win-x64.zip artifacts\SHA256SUMS.txt
           --target "$env:SHA"
           --title "Windows build ${{ github.run_number }}"
           --prerelease
@@ -89,7 +94,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
         run: >-
-          gh release create "$env:TAG" artifacts\ttui-client-windows-win-x64.zip
+          gh release create "$env:TAG" artifacts\ttui-client-windows-win-x64.zip artifacts\SHA256SUMS.txt
+          --target "$env:SHA"
           --title "TrustTunnel UI for Windows $env:TAG"
           --generate-notes
