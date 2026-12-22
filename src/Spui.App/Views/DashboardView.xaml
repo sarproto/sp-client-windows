@@ -1,0 +1,234 @@
+<UserControl x:Class="Spui.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Spui.App.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="94" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="86" />
+        </Grid.RowDefinitions>
+
+        <!-- TOP: Reserved slot for Server Pill + Mode Pill (prevents orb jumping & 640px overlap) -->
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,6,0,0"
+                    Visibility="{Binding HasProfile, Converter={StaticResource BoolToVisibility}}">
+            <Border Style="{StaticResource FloatingPill}" CornerRadius="22" Padding="6,5,14,5"
+                    HorizontalAlignment="Center">
+                <Button Background="Transparent" BorderThickness="0" Cursor="Hand"
+                        Command="{Binding OpenServersCommand}" ToolTip="{Binding CurrentHost}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="32" Height="32" CornerRadius="16"
+                                        Background="{DynamicResource AccentGradient}">
+                                    <TextBlock Text="{Binding CurrentInitial}" Foreground="White"
+                                               FontSize="13" FontWeight="Bold"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="{Binding CurrentName}" FontSize="13.5" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimary}" MaxWidth="220"
+                                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                           Margin="10,0,8,0" />
+                                <Ellipse Width="7" Height="7" VerticalAlignment="Center"
+                                         Fill="{Binding PingQuality, Converter={StaticResource PingQualityToBrush}}"
+                                         Visibility="{Binding PingMs, Converter={StaticResource PositiveIntToVisibility}}" />
+                                <TextBlock Text="&#xE70D;" FontFamily="{DynamicResource IconFont}" FontSize="9"
+                                           Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center"
+                                           Margin="6,1,0,0" />
+                            </StackPanel>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Border>
+
+            <!-- Compact 2-choice Mode pill with clear short labels -->
+            <Border Style="{StaticResource FloatingPill}" CornerRadius="18" Padding="3" Margin="0,8,0,0"
+                    HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton GroupName="OrbMode" Style="{StaticResource SegmentRadio}"
+                                 IsChecked="{Binding IsProxyMode, Mode=TwoWay}" Padding="12,6"
+                                 ToolTip="Browsers and everyday apps">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE774;" FontFamily="{DynamicResource IconFont}" FontSize="11.5" VerticalAlignment="Center" />
+                            <TextBlock Text="Apps &amp; Web" FontSize="11.5" Margin="6,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton GroupName="OrbMode" Style="{StaticResource SegmentRadio}"
+                                 IsChecked="{Binding IsTunMode, Mode=TwoWay}" Padding="12,6" Margin="2,0,0,0"
+                                 ToolTip="Whole device including games">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7F4;" FontFamily="{DynamicResource IconFont}" FontSize="11.5" VerticalAlignment="Center" />
+                            <TextBlock Text="All Apps" FontSize="11.5" Margin="6,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- CENTER: Zero-allocation GPU KineticOrb + status text (scales smoothly down only on short windows) -->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Viewbox Grid.Row="0" StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                     MaxWidth="280" MaxHeight="280">
+                <Border x:Name="OrbHitArea" Width="280" Height="280" Background="Transparent"
+                        Cursor="Hand" ToolTip="{Binding FriendlyConnectLabel}"
+                        MouseEnter="Orb_MouseEnter" MouseLeave="Orb_MouseLeave"
+                        MouseMove="Orb_MouseMove"
+                        MouseLeftButtonDown="Orb_MouseDown"
+                        MouseLeftButtonUp="Orb_MouseUp">
+                    <controls:KineticOrb x:Name="Orb"
+                                         UseLayoutRounding="False"
+                                         SnapsToDevicePixels="False"
+                                         State="{Binding State}"
+                                         HasProfile="{Binding HasProfile}" />
+                </Border>
+            </Viewbox>
+
+            <!-- Clear concise status text directly under orb -->
+            <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,-2,0,8">
+                <TextBlock Text="{Binding FriendlyStatusTitle}"
+                           FontSize="20" FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           Foreground="{Binding State, Converter={StaticResource StateToBrush}}"
+                           Visibility="{Binding HasProfile, Converter={StaticResource BoolToVisibility}}" />
+
+                <TextBlock Text="{Binding FriendlyStatusHint}"
+                           FontSize="12" Foreground="{DynamicResource TextMuted}"
+                           TextAlignment="Center" TextWrapping="Wrap" MaxWidth="320"
+                           HorizontalAlignment="Center" Margin="0,4,0,0"
+                           Visibility="{Binding HasProfile, Converter={StaticResource BoolToVisibility}}" />
+
+                <!-- First run: clear headline + Paste link pill -->
+                <StackPanel HorizontalAlignment="Center"
+                            Visibility="{Binding HasProfile, Converter={StaticResource InverseBoolToVisibility}}">
+                    <TextBlock Text="{Binding HeroTitle}" FontSize="20" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" Foreground="{DynamicResource TextPrimary}" />
+                    <TextBlock Text="{Binding HeroHint}" FontSize="12" Foreground="{DynamicResource TextMuted}"
+                               TextAlignment="Center" TextWrapping="Wrap" MaxWidth="320"
+                               HorizontalAlignment="Center" Margin="0,4,0,0" />
+                    <Button Cursor="Hand" Margin="0,12,0,0" Click="PasteLink_Click"
+                            Background="Transparent" BorderThickness="0" HorizontalAlignment="Center">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border CornerRadius="20" Padding="18,10"
+                                        Background="{DynamicResource GlassSurfaceStrong}" BorderThickness="0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE77F;" FontFamily="{DynamicResource IconFont}" FontSize="14"
+                                                   Foreground="{DynamicResource Primary}" VerticalAlignment="Center" />
+                                        <TextBlock Text="Paste sar:// link" FontSize="13" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextPrimary}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- BOTTOM: Reserved slot for compact telemetry strip + sparkline (fades in without shifting layout) -->
+        <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,6">
+            <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                    <Setter Property="Opacity" Value="0" />
+                    <Setter Property="IsHitTestVisible" Value="False" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                            <Setter Property="IsHitTestVisible" Value="True" />
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.35" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                            <DataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.25" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+
+            <Grid Width="340" Height="36" Margin="0,0,0,8" IsHitTestVisible="False">
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Opacity" Value="0" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasTraffic}" Value="True">
+                                <DataTrigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.25" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.EnterActions>
+                                <DataTrigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.ExitActions>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <controls:Sparkline Values="{Binding DownloadPoints}"
+                                    LineBrush="{DynamicResource Success}"
+                                    FillBrush="#2210D99B" StrokeThickness="2" ShowGrid="False" />
+                <controls:Sparkline Values="{Binding UploadPoints}"
+                                    LineBrush="{DynamicResource Info}"
+                                    StrokeThickness="1.4" ShowGrid="False" />
+            </Grid>
+
+            <Border Style="{StaticResource FloatingPill}" CornerRadius="20" Padding="16,9">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal" ToolTip="Download">
+                        <TextBlock Text="&#xE896;" FontFamily="{DynamicResource IconFont}" FontSize="11.5"
+                                   Foreground="{DynamicResource Success}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding SpeedDown}" FontFamily="{DynamicResource MonoFont}"
+                                   FontSize="11.5" FontWeight="SemiBold" Margin="5,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="14,0,0,0" ToolTip="Upload">
+                        <TextBlock Text="&#xE898;" FontFamily="{DynamicResource IconFont}" FontSize="11.5"
+                                   Foreground="{DynamicResource Info}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding SpeedUp}" FontFamily="{DynamicResource MonoFont}"
+                                   FontSize="11.5" FontWeight="SemiBold" Margin="5,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <Button Background="Transparent" BorderThickness="0" Cursor="Hand" Margin="14,0,0,0"
+                            Command="{Binding PingCommand}" ToolTip="Ping">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="7" Height="7" VerticalAlignment="Center"
+                                             Fill="{Binding PingQuality, Converter={StaticResource PingQualityToBrush}}" />
+                                    <TextBlock Text="{Binding LatencyText}" FontFamily="{DynamicResource MonoFont}"
+                                               FontSize="11.5" FontWeight="SemiBold" Margin="5,0,0,0"
+                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <StackPanel Orientation="Horizontal" Margin="14,0,0,0" ToolTip="Time">
+                        <TextBlock Text="&#xE916;" FontFamily="{DynamicResource IconFont}" FontSize="11.5"
+                                   Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding SessionTime}" FontFamily="{DynamicResource MonoFont}"
+                                   FontSize="11.5" FontWeight="SemiBold" Margin="5,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

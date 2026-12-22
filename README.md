@@ -1,21 +1,21 @@
-# TrustTunnel UI
+# Spui UI
 
-A client for the **TrustTunnel** VPN protocol with a convenient Hiddify-style interface, detailed
-V2RayN-style routing and full protocol support powered by the official TrustTunnel Client engine.
+A client for the **Spui** VPN protocol with a convenient Hiddify-style interface, detailed
+V2RayN-style routing and full protocol support powered by the official Spui Client engine.
 The interface is intentionally minimal: the main screen shows only the server, the connect button and
 the current speed, while detailed parameters and service actions live under "Advanced" and the menu.
 
 This repository contains the Windows version (WPF). The platform-independent core (`net10.0`) lives in
-the shared repository [ttui-client-shared](https://github.com/trusttunnel-ui/ttui-client-shared) and is
+the shared repository [spui-client-shared](https://github.com/trusttunnel-ui/spui-client-shared) and is
 connected as the `shared/` git submodule. Porting to macOS, iOS and Android is described in
-[PORTING.md](https://github.com/trusttunnel-ui/ttui-client-shared/blob/main/docs/PORTING.md): only the
+[PORTING.md](https://github.com/trusttunnel-ui/spui-client-shared/blob/main/docs/PORTING.md): only the
 UI head and the platform contracts are rewritten; business logic, routing, subscriptions and ViewModels
 are reused unchanged. Repositories of the upcoming ports:
-[ttui-client-macos](https://github.com/trusttunnel-ui/ttui-client-macos),
-[ttui-client-android](https://github.com/trusttunnel-ui/ttui-client-android),
-[ttui-client-ios](https://github.com/trusttunnel-ui/ttui-client-ios).
+[spui-client-macos](https://github.com/trusttunnel-ui/spui-client-macos),
+[spui-client-android](https://github.com/trusttunnel-ui/spui-client-android),
+[spui-client-ios](https://github.com/trusttunnel-ui/spui-client-ios).
 
-![TrustTunnel UI](docs/screenshot-dark.png)
+![Spui UI](docs/screenshot-dark.png)
 
 ## Features
 
@@ -26,13 +26,13 @@ are reused unchanged. Repositories of the upcoming ports:
     No administrator rights required.
   - **TUN** — a system tunnel through the Wintun virtual adapter: TCP, UDP and ICMP go through the VPN.
     Requires administrator rights and uses the official split-tunneling mechanism.
-- **Full TrustTunnel support**: TCP/UDP/ICMP, HTTP/2 and HTTP/3 (QUIC), TLS fingerprints Chrome, Chrome
+- **Full Spui support**: TCP/UDP/ICMP, HTTP/2 and HTTP/3 (QUIC), TLS fingerprints Chrome, Chrome
   Canary, Safari, Firefox, OkHttp, OpenSSL, BoringSSL, anti-DPI, post-quantum TLS, client random
   (`prefix/mask`), client random auth key, custom SNI, pinned certificates, multiple endpoint addresses,
   DNS upstreams (plain/TCP/TLS/HTTPS/QUIC/sdns), HTTPS subscriptions with Basic Auth.
-- **Import**: `tt://?` deep link (versions 1 and 2, including subscription-only), TrustTunnel TOML
+- **Import**: `sar://?` deep link (versions 1 and 2, including subscription-only), Spui TOML
   configurations (client and endpoint), subscription JSON, subscription URL, file, clipboard.
-- **Export**: `tt://` deep link and rules JSON.
+- **Export**: `sar://` deep link and rules JSON.
 - **V2RayN-style routing**: ordered rules by domain/subdomains, keyword, regex, IP/CIDR (including
   `geoip:ru`, `geoip:cn`, `geoip:private`), port/range, process name and TCP/UDP protocol. Actions are
   VPN, direct or block. First match wins; the local network is handled separately. Includes route
@@ -56,12 +56,12 @@ are reused unchanged. Repositories of the upcoming ports:
 
 ## Quick start
 
-1. Build the project (see below): the self-contained build will appear in `publish\TrustTunnelUI.exe`.
-2. Run the app. The `trusttunnel_client.exe` engine and `wintun.dll` live in `third_party\trusttunnel`
+1. Build the project (see below): the self-contained build will appear in `publish\SpuiUI.exe`.
+2. Run the app. The `spui_client.exe` engine and `wintun.dll` live in `third_party\spui`
    and are copied to the `engine` folder next to the application; the engine can also be downloaded
    again in **Settings → Engine**.
 3. Add a server:
-   - **From a tt:// link** — paste the deep link issued by the endpoint;
+   - **From a sar:// link** — paste the deep link issued by the endpoint;
    - **From a file** — a client or endpoint TOML configuration;
    - **Subscription URL** — `https://user:pass@vpn.example.com/subscription`;
    - **Manually** — hostname, addresses, username, password and TLS parameters.
@@ -76,9 +76,9 @@ are reused unchanged. Repositories of the upcoming ports:
 
 ```text
 App/browser → system proxy 127.0.0.1:10808 (HTTP + SOCKS5)
-            → TrustTunnel UI mixed router (rules)
+            → Spui UI mixed router (rules)
             → official engine SOCKS5 127.0.0.1:10809
-            → TrustTunnel endpoint (HTTP/2/3, TLS)
+            → Spui endpoint (HTTP/2/3, TLS)
 ```
 
 Pros: no administrator rights needed, all rules work (domains, processes, blocking), changes apply
@@ -118,9 +118,9 @@ only", "Russian sites direct", "Social networks via VPN", "Block ads", "Block QU
 
 ## Configuration and storage
 
-All data lives in `%LocalAppData%\TrustTunnelUI` (the directory can be overridden with the
-`TRUSTTUNNELUI_HOME` environment variable, and the single-instance mutex/pipe name with
-`TRUSTTUNNELUI_INSTANCE`, for example for automation or isolated runs):
+All data lives in `%LocalAppData%\SpuiUI` (the directory can be overridden with the
+`SPUIUI_HOME` environment variable, and the single-instance mutex/pipe name with
+`SPUIUI_INSTANCE`, for example for automation or isolated runs):
 
 - `settings.json` — application settings;
 - `profiles.json` — servers; passwords and subscription URLs are encrypted with Windows DPAPI (current user);
@@ -131,20 +131,20 @@ All data lives in `%LocalAppData%\TrustTunnelUI` (the directory can be overridde
 
 The JSON format is the same on every platform; macOS/iOS/Android use Keychain or Android Keystore
 instead of DPAPI (see `ISecretProtector` in
-[PORTING.md](https://github.com/trusttunnel-ui/ttui-client-shared/blob/main/docs/PORTING.md)).
+[PORTING.md](https://github.com/trusttunnel-ui/spui-client-shared/blob/main/docs/PORTING.md)).
 
 ## Build
 
 Requirements: Windows 10/11 x64, .NET SDK 10 or 11. The shared code is connected as the `shared/` git submodule.
 
 ```powershell
-git clone --recursive https://github.com/trusttunnel-ui/ttui-client-windows.git
-cd ttui-client-windows
+git clone --recursive https://github.com/trusttunnel-ui/spui-client-windows.git
+cd spui-client-windows
 # if the repository was cloned without --recursive:
 git submodule update --init --recursive
 
-dotnet build TrustTunnelUI.slnx -c Release
-dotnet run --project src\TrustTunnel.App -c Release
+dotnet build SpuiUI.slnx -c Release
+dotnet run --project src\Spui.App -c Release
 ```
 
 Publishing (self-contained, no .NET installation required on the target machine):
@@ -156,22 +156,22 @@ powershell -ExecutionPolicy Bypass -File scripts\publish.ps1
 Or manually:
 
 ```powershell
-dotnet publish src\TrustTunnel.App\TrustTunnel.App.csproj -c Release -r win-x64 --self-contained true -o publish
+dotnet publish src\Spui.App\Spui.App.csproj -c Release -r win-x64 --self-contained true -o publish
 ```
 
 `publish` will contain the exe, the .NET runtime dependencies and the `engine` folder with the official
 client and `wintun.dll`. If the `engine` folder is missing, run `scripts\fetch-engine.ps1` to download
-the official TrustTunnel Client.
+the official Spui Client.
 
 ## Tests
 
 ```powershell
-dotnet test TrustTunnelUI.slnx
+dotnet test SpuiUI.slnx
 ```
 
 This repository contains the Windows-specific tests: DPAPI encryption (`SecretProtectorTests`), the
 WinINet system proxy (`SystemProxyTests`) and a smoke start of the official engine from
-`third_party\trusttunnel` (`EngineSmokeTests`).
+`third_party\spui` (`EngineSmokeTests`).
 
 The portable core, deep links (both versions, certificates, DNS, TLS profiles), TOML import,
 subscriptions, routing rules, TUN exclusion compilation, the mixed HTTP/SOCKS5 router
@@ -179,41 +179,41 @@ subscriptions, routing rules, TUN exclusion compilation, the mixed HTTP/SOCKS5 r
 on fully in-memory platforms (`TestDoubles.cs` / `TestHarness`), the end-to-end `DesktopVpnBackend`
 start with the fake engine and router, and the absence of WPF/WinForms/Windows adapters in the portable
 assemblies (`ArchitectureTests.cs`) are covered by the tests in
-[ttui-client-shared](https://github.com/trusttunnel-ui/ttui-client-shared)
-(`dotnet test TrustTunnel.Shared.slnx`, 75 tests). Its `tests\TrustTunnel.FakeEngine` is a small fake
+[spui-client-shared](https://github.com/trusttunnel-ui/spui-client-shared)
+(`dotnet test Spui.Shared.slnx`, 75 tests). Its `tests\Spui.FakeEngine` is a small fake
 engine for testing without a real server — it is not used in the shipped application.
 
 ## Architecture
 
 ```text
 UI head (rewritten per platform)
-  TrustTunnel.App (WPF, net10.0-windows) ── XAML screens, themes, tray, WPF dialogs, composition root
+  Spui.App (WPF, net10.0-windows) ── XAML screens, themes, tray, WPF dialogs, composition root
         │
 Portable layer (plain net10.0 libraries)
-  TrustTunnel.Presentation ── ViewModels, commands, UI service contracts, PresentationServices
-  TrustTunnel.AppLogic     ── ConnectionController: session, proxy, auto-reconnect, subscriptions
-  TrustTunnel.Desktop      ── DesktopVpnBackend: engine + local router (desktop backend)
-  TrustTunnel.Engine       ── official engine discovery/download/launch, log parsing
-  TrustTunnel.Routing      ── mixed HTTP/SOCKS5 server, rules, UDP relay, statistics
-  TrustTunnel.Core         ── models, deep links, TOML, subscriptions, stores and platform contracts
+  Spui.Presentation ── ViewModels, commands, UI service contracts, PresentationServices
+  Spui.AppLogic     ── ConnectionController: session, proxy, auto-reconnect, subscriptions
+  Spui.Desktop      ── DesktopVpnBackend: engine + local router (desktop backend)
+  Spui.Engine       ── official engine discovery/download/launch, log parsing
+  Spui.Routing      ── mixed HTTP/SOCKS5 server, rules, UDP relay, statistics
+  Spui.Core         ── models, deep links, TOML, subscriptions, stores and platform contracts
         │
 Platform adapters
-  TrustTunnel.Platform.Windows (net10.0-windows) ── DPAPI, WinINet, UAC, Registry, Wintun, process PID lookup
+  Spui.Platform.Windows (net10.0-windows) ── DPAPI, WinINet, UAC, Registry, Wintun, process PID lookup
   upcoming: Platform.Mac / Platform.iOS / Platform.Android + UI head on MAUI/Avalonia/SwiftUI/Compose
 ```
 
-The portable layer projects live in the `shared\src` submodule (the `ttui-client-shared` repository).
+The portable layer projects live in the `shared\src` submodule (the `spui-client-shared` repository).
 
 The key boundary is `IVpnBackend`/`IVpnSession`: `ConnectionController` does not know how the VPN is
 brought up. On desktop it is `DesktopVpnBackend` (official engine + router); on iOS/Android it is
 replaced by an implementation on top of `NEPacketTunnelProvider`/`VpnService` with the embedded
-TrustTunnel library. All other platform operations (secrets, system proxy, privileges, autostart,
-`tt://`, processes, TUN traffic, dialogs, clipboard, themes) are isolated behind contracts from
-`TrustTunnel.Core.Platform` and `TrustTunnel.Presentation.Services`. The detailed contract map, the
+Spui library. All other platform operations (secrets, system proxy, privileges, autostart,
+`sar://`, processes, TUN traffic, dialogs, clipboard, themes) are isolated behind contracts from
+`Spui.Core.Platform` and `Spui.Presentation.Services`. The detailed contract map, the
 macOS/iOS/Android mapping table and the step-by-step porting checklist are in
-[PORTING.md](https://github.com/trusttunnel-ui/ttui-client-shared/blob/main/docs/PORTING.md).
+[PORTING.md](https://github.com/trusttunnel-ui/spui-client-shared/blob/main/docs/PORTING.md).
 
-The official engine is [TrustTunnel Client](https://github.com/TrustTunnel/TrustTunnelClient) (Apache-2.0).
+The official engine is [Spui Client](https://github.com/Spui/SpuiClient) (Apache-2.0).
 It provides the transport and full protocol support, while the application manages configuration,
 routing and system integration.
 
@@ -224,14 +224,14 @@ routing and system integration.
 - In Proxy mode the system proxy only affects programs that use WinINet/system settings; for others,
   set SOCKS5 `127.0.0.1:10808` manually.
 - HTTP/3 (QUIC) is enabled per profile; if the network blocks UDP, use HTTP/2.
-- This application is unofficial; the protocol and engine belong to the TrustTunnel project.
+- This application is unofficial; the protocol and engine belong to the Spui project.
 
 ## Installation
 
 The release zip is a self-contained portable bundle (no .NET installation required):
 
 1. Extract the whole archive to a writable folder (do not run the exe from inside the zip).
-2. Run `TrustTunnelUI.exe`. The build is currently unsigned, so SmartScreen may show
+2. Run `SpuiUI.exe`. The build is currently unsigned, so SmartScreen may show
    «Windows protected your PC» — choose **More info → Run anyway**.
 3. TUN mode asks for administrator rights and needs the bundled Wintun driver.
 

@@ -41,11 +41,11 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Build
-        run: dotnet build TrustTunnelUI.slnx -c Release --nologo
+        run: dotnet build SpuiUI.slnx -c Release --nologo
 
       - name: Test
         run: >-
-          dotnet test TrustTunnelUI.slnx -c Release --no-build --nologo
+          dotnet test SpuiUI.slnx -c Release --no-build --nologo
           --logger "trx;LogFileName=windows-tests.trx"
           --results-directory artifacts/test-results
 
@@ -55,17 +55,17 @@ jobs:
       - name: Package build artifact
         run: |
           New-Item -ItemType Directory -Force artifacts | Out-Null
-          $zip = "artifacts\ttui-client-windows-win-x64.zip"
+          $zip = "artifacts\spui-client-windows-win-x64.zip"
           Compress-Archive -Path publish\* -DestinationPath $zip -Force
           $hash = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
-          "$hash  ttui-client-windows-win-x64.zip" | Set-Content -Encoding ascii -NoNewline "artifacts\SHA256SUMS.txt"
+          "$hash  spui-client-windows-win-x64.zip" | Set-Content -Encoding ascii -NoNewline "artifacts\SHA256SUMS.txt"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ttui-client-windows-win-x64
+          name: spui-client-windows-win-x64
           path: |
-            artifacts/ttui-client-windows-win-x64.zip
+            artifacts/spui-client-windows-win-x64.zip
             artifacts/SHA256SUMS.txt
           if-no-files-found: error
 
@@ -86,7 +86,7 @@ jobs:
           SHA: ${{ github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: >-
-          gh release create "$env:TAG" artifacts\ttui-client-windows-win-x64.zip artifacts\SHA256SUMS.txt
+          gh release create "$env:TAG" artifacts\spui-client-windows-win-x64.zip artifacts\SHA256SUMS.txt
           --target "$env:SHA"
           --title "Windows build ${{ github.run_number }}"
           --prerelease
@@ -100,7 +100,7 @@ jobs:
           TAG: ${{ github.ref_name }}
           SHA: ${{ github.sha }}
         run: >-
-          gh release create "$env:TAG" artifacts\ttui-client-windows-win-x64.zip artifacts\SHA256SUMS.txt
+          gh release create "$env:TAG" artifacts\spui-client-windows-win-x64.zip artifacts\SHA256SUMS.txt
           --target "$env:SHA"
-          --title "TrustTunnel UI for Windows $env:TAG"
+          --title "Spui UI for Windows $env:TAG"
           --generate-notes

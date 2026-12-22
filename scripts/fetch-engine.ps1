@@ -1,17 +1,17 @@
 param(
-    [string]$Destination = (Join-Path (Split-Path -Parent $PSScriptRoot) "third_party\trusttunnel")
+    [string]$Destination = (Join-Path (Split-Path -Parent $PSScriptRoot) "third_party\spui")
 )
 
 $ErrorActionPreference = "Stop"
-$api = "https://api.github.com/repos/TrustTunnel/TrustTunnelClient/releases/latest"
-$headers = @{ "User-Agent" = "TrustTunnelUI-setup" }
+$api = "https://api.github.com/repos/Spui/SpuiClient/releases/latest"
+$headers = @{ "User-Agent" = "SpuiUI-setup" }
 
-Write-Host "Looking up the latest TrustTunnel Client release..."
+Write-Host "Looking up the latest Spui Client release..."
 $release = Invoke-RestMethod -Uri $api -Headers $headers
 $asset = $release.assets | Where-Object { $_.name -like "*windows-x86_64*.zip" } | Select-Object -First 1
 if (-not $asset) { throw "No windows-x86_64 zip asset in $($release.tag_name)" }
 
-$temp = Join-Path ([System.IO.Path]::GetTempPath()) ("ttui-engine-" + [Guid]::NewGuid().ToString("N"))
+$temp = Join-Path ([System.IO.Path]::GetTempPath()) ("spui-engine-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force $temp | Out-Null
 try {
     $zip = Join-Path $temp "engine.zip"
@@ -19,15 +19,15 @@ try {
     Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zip -Headers $headers
     $extract = Join-Path $temp "extract"
     Expand-Archive -Path $zip -DestinationPath $extract -Force
-    $exe = Get-ChildItem $extract -Recurse -Filter "trusttunnel_client.exe" | Select-Object -First 1
-    if (-not $exe) { throw "trusttunnel_client.exe not found in the archive" }
+    $exe = Get-ChildItem $extract -Recurse -Filter "spui_client.exe" | Select-Object -First 1
+    if (-not $exe) { throw "spui_client.exe not found in the archive" }
 
     New-Item -ItemType Directory -Force $Destination | Out-Null
-    foreach ($name in @("trusttunnel_client.exe", "wintun.dll", "LICENSE.txt", "WINTUN_LICENSE.txt")) {
+    foreach ($name in @("spui_client.exe", "wintun.dll", "LICENSE.txt", "WINTUN_LICENSE.txt")) {
         $source = Join-Path $exe.DirectoryName $name
         if (Test-Path $source) { Copy-Item $source (Join-Path $Destination $name) -Force }
     }
-    Write-Host "Installed TrustTunnel Client $($release.tag_name) into $Destination"
+    Write-Host "Installed Spui Client $($release.tag_name) into $Destination"
 }
 finally {
     Remove-Item $temp -Recurse -Force -ErrorAction SilentlyContinue
