@@ -197,9 +197,9 @@
                         </ControlTemplate>
                     </Button.Template>
                 </Button>
-                <TextBlock Text="No servers yet" FontSize="16" FontWeight="SemiBold"
+                <TextBlock Text="{Binding EmptyTitle}" FontSize="16" FontWeight="SemiBold"
                            HorizontalAlignment="Center" Margin="0,14,0,0" />
-                <TextBlock Text="Paste a tt:// link or tap +" Style="{StaticResource Caption}"
+                <TextBlock Text="{Binding EmptyHint}" Style="{StaticResource Caption}"
                            HorizontalAlignment="Center" Margin="0,4,0,0" />
             </StackPanel>
         </Grid>
