@@ -2,7 +2,7 @@
 
 ## Spui Client
 
-- Project: https://github.com/Spui/SpuiClient
+- Project: https://github.com/TrustTunnel/TrustTunnelClient
 - License: Apache License 2.0
 - Copyright: Spui / AdGuard
 - Files: `third_party/spui/spui_client.exe`, embedded copy in `engine/`
