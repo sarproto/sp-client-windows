@@ -89,32 +89,40 @@ public sealed class WindowsStartupService(IPrivilegeService privileges) : IStart
 
 public sealed class WindowsProtocolService(IPrivilegeService privileges) : IUrlProtocolService
 {
-    private const string Scheme = "sar";
+    private static readonly string[] Schemes = ["sar", "tt"];
 
     public bool IsSupported => true;
 
-    public bool IsRegistered()
-    {
-        using var key = Registry.CurrentUser.OpenSubKey($@"Software\Classes\{Scheme}\shell\open\command", false);
-        return key?.GetValue(null) is string value &&
-               value.Contains(privileges.ExecutablePath, StringComparison.OrdinalIgnoreCase);
-    }
+    public bool IsRegistered() => Schemes.All(IsSchemeRegistered);
 
     public void Register()
     {
-        using var root = Registry.CurrentUser.CreateSubKey($@"Software\Classes\{Scheme}", true);
-        if (root == null) return;
-        root.SetValue(null, "URL:Sp deep link");
-        root.SetValue("URL Protocol", "");
-        using var icon = root.CreateSubKey("DefaultIcon");
-        icon?.SetValue(null, $"\"{privileges.ExecutablePath}\",0");
-        using var command = root.CreateSubKey(@"shell\open\command");
-        command?.SetValue(null, $"\"{privileges.ExecutablePath}\" --import \"%1\"");
+        foreach (var scheme in Schemes)
+        {
+            using var root = Registry.CurrentUser.CreateSubKey($@"Software\Classes\{scheme}", true);
+            if (root == null) continue;
+            root.SetValue(null, "URL:Sp deep link");
+            root.SetValue("URL Protocol", "");
+            using var icon = root.CreateSubKey("DefaultIcon");
+            icon?.SetValue(null, $"\"{privileges.ExecutablePath}\",0");
+            using var command = root.CreateSubKey(@"shell\open\command");
+            command?.SetValue(null, $"\"{privileges.ExecutablePath}\" --import \"%1\"");
+        }
     }
 
     public void Unregister()
     {
-        try { Registry.CurrentUser.DeleteSubKeyTree($@"Software\Classes\{Scheme}", false); } catch { /* ignore */ }
+        foreach (var scheme in Schemes)
+        {
+            try { Registry.CurrentUser.DeleteSubKeyTree($@"Software\Classes\{scheme}", false); } catch { /* ignore */ }
+        }
+    }
+
+    private bool IsSchemeRegistered(string scheme)
+    {
+        using var key = Registry.CurrentUser.OpenSubKey($@"Software\Classes\{scheme}\shell\open\command", false);
+        return key?.GetValue(null) is string value &&
+               value.Contains(privileges.ExecutablePath, StringComparison.OrdinalIgnoreCase);
     }
 }
 
