@@ -213,7 +213,7 @@ Spui library. All other platform operations (secrets, system proxy, privileges, 
 macOS/iOS/Android mapping table and the step-by-step porting checklist are in
 [PORTING.md](https://github.com/trusttunnel-ui/spui-client-shared/blob/main/docs/PORTING.md).
 
-The official engine is [Spui Client](https://github.com/Spui/SpuiClient) (Apache-2.0).
+The official engine is [Spui Client](https://github.com/TrustTunnel/TrustTunnelClient) (Apache-2.0).
 It provides the transport and full protocol support, while the application manages configuration,
 routing and system integration.
 
