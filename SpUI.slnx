@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/shared/">
+    <Project Path="shared/src/Sp.Core/Sp.Core.csproj" />
+    <Project Path="shared/src/Sp.Engine/Sp.Engine.csproj" />
+    <Project Path="shared/src/Sp.Routing/Sp.Routing.csproj" />
+    <Project Path="shared/src/Sp.Desktop/Sp.Desktop.csproj" />
+    <Project Path="shared/src/Sp.AppLogic/Sp.AppLogic.csproj" />
+    <Project Path="shared/src/Sp.Presentation/Sp.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Sp.Platform.Windows/Sp.Platform.Windows.csproj" />
+    <Project Path="src/Sp.App/Sp.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sp.Tests/Sp.Tests.csproj" />
+  </Folder>
+</Solution>

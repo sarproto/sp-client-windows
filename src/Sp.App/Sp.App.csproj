@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>SpUI</AssemblyName>
+    <RootNamespace>Sp.App</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <Version>1.1.0</Version>
+    <FileVersion>1.1.0.0</FileVersion>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <AssemblyTitle>Sp UI</AssemblyTitle>
+    <Description>Windows WPF host for Sp UI. Business logic lives in portable projects.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\shared\src\Sp.Core\Sp.Core.csproj" />
+    <ProjectReference Include="..\..\shared\src\Sp.Engine\Sp.Engine.csproj" />
+    <ProjectReference Include="..\..\shared\src\Sp.Routing\Sp.Routing.csproj" />
+    <ProjectReference Include="..\..\shared\src\Sp.Desktop\Sp.Desktop.csproj" />
+    <ProjectReference Include="..\..\shared\src\Sp.AppLogic\Sp.AppLogic.csproj" />
+    <ProjectReference Include="..\..\shared\src\Sp.Presentation\Sp.Presentation.csproj" />
+    <ProjectReference Include="..\Sp.Platform.Windows\Sp.Platform.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\third_party\sp\**\*"
+             Link="engine\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\README.md" Link="README.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

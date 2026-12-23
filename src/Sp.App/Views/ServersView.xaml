@@ -1,0 +1,249 @@
+<UserControl x:Class="Sp.App.Views.ServersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Search pill with placeholder + Paste & Add icon buttons -->
+        <Grid Margin="0,6,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource FloatingPill}" Height="42" CornerRadius="21" Padding="14,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="24" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="&#xE721;" FontFamily="{DynamicResource IconFont}" FontSize="13"
+                               Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
+                    <TextBox Grid.Column="1" Style="{StaticResource InlineInput}"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="1" Text="Search servers" VerticalAlignment="Center" IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource Muted}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SearchText}" Value="">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding SearchText}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </Border>
+
+            <Button Grid.Column="1" Width="42" Height="42" Cursor="Hand"
+                    Margin="8,0,0,0" Command="{Binding ImportClipboardCommand}" ToolTip="Paste sar:// link"
+                    Background="Transparent" BorderThickness="0">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Width="42" Height="42" CornerRadius="21" Background="{DynamicResource GlassSurfaceStrong}"
+                                BorderThickness="0">
+                            <TextBlock Text="&#xE77F;" FontFamily="{DynamicResource IconFont}" FontSize="14"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <Button Grid.Column="2" x:Name="AddButton" Width="42" Height="42" Margin="6,0,0,0"
+                    Cursor="Hand" Click="AddButton_Click" ToolTip="Add server"
+                    Background="Transparent" BorderThickness="0">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Width="42" Height="42" CornerRadius="21"
+                                Background="{DynamicResource AccentGradient}">
+                            <TextBlock Text="&#xE710;" FontFamily="{DynamicResource IconFont}" FontSize="15"
+                                       Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+
+        <!-- Vertical server cards list -->
+        <Grid Grid.Row="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Items}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border MouseLeftButtonUp="ServerRow_Click" Margin="0,0,0,8">
+                                <Border.Style>
+                                    <Style TargetType="Border" BasedOn="{StaticResource GlassRow}">
+                                        <Setter Property="Padding" Value="12,10" />
+                                        <Setter Property="Background" Value="{DynamicResource GlassSurface}" />
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource SurfaceHover}" />
+                                            </Trigger>
+                                            <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource PrimarySoft}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource SuccessSoft}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid Width="38" Height="38">
+                                        <Border CornerRadius="19">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="{DynamicResource SurfaceAlt}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                            <Setter Property="Background" Value="{DynamicResource AccentGradient}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                                            <Setter Property="Background" Value="{DynamicResource ConnectedGradient}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                        </Border>
+                                        <TextBlock Text="{Binding Initial}" FontSize="14" FontWeight="Bold"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{DynamicResource Primary}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                            <Setter Property="Foreground" Value="White" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                                            <Setter Property="Foreground" Value="White" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13.5" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                               Margin="11,0,8,0" ToolTip="{Binding Host}" />
+
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
+                                                Margin="0,0,8,0" ToolTip="{Binding PingQualityText}"
+                                                Visibility="{Binding HasPing, Converter={StaticResource BoolToVisibility}}">
+                                        <Ellipse Width="6" Height="6" VerticalAlignment="Center"
+                                                 Fill="{Binding PingQuality, Converter={StaticResource PingQualityToBrush}}" />
+                                        <TextBlock Text="{Binding PingText}" FontFamily="{DynamicResource MonoFont}"
+                                                   FontSize="10.5" Foreground="{DynamicResource TextSecondary}"
+                                                   Margin="4,0,0,0" VerticalAlignment="Center" />
+                                    </StackPanel>
+
+                                    <Button Grid.Column="3" Style="{StaticResource SlimIconButton}"
+                                            Width="32" Height="32" Margin="0,0,2,0"
+                                            Content="&#xE768;" FontSize="12"
+                                            Command="{Binding Owner.ConnectCommand}" CommandParameter="{Binding}"
+                                            ToolTip="Connect" />
+
+                                    <Button Grid.Column="4" Style="{StaticResource SlimIconButton}"
+                                            Width="32" Height="32" Content="&#xE712;" FontSize="13"
+                                            ToolTip="More" Click="ServerMenu_Click">
+                                        <Button.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="Connect" Command="{Binding Owner.ConnectCommand}" CommandParameter="{Binding}" />
+                                                <MenuItem Header="Ping" Command="{Binding Owner.PingCommand}" CommandParameter="{Binding}" />
+                                                <MenuItem Header="Edit" Command="{Binding Owner.EditCommand}" CommandParameter="{Binding}" />
+                                                <MenuItem Header="Refresh" Command="{Binding Owner.RefreshCommand}" CommandParameter="{Binding}" />
+                                                <MenuItem Header="Copy link" Command="{Binding Owner.CopyLinkCommand}" CommandParameter="{Binding}" />
+                                                <Separator />
+                                                <MenuItem Header="Delete" Command="{Binding Owner.DeleteCommand}" CommandParameter="{Binding}" />
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Friendly vertical empty state -->
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                        Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
+                <Button Width="76" Height="76" Cursor="Hand" Command="{Binding ImportClipboardCommand}"
+                        Background="Transparent" BorderThickness="0" ToolTip="Paste sar:// link">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Width="76" Height="76" CornerRadius="38"
+                                    Background="{DynamicResource AccentGradient}">
+                                <TextBlock Text="&#xE77F;" FontFamily="{DynamicResource IconFont}" FontSize="26"
+                                           Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <TextBlock Text="{Binding EmptyTitle}" FontSize="16" FontWeight="SemiBold"
+                           HorizontalAlignment="Center" Margin="0,14,0,0" />
+                <TextBlock Text="{Binding EmptyHint}" Style="{StaticResource Caption}"
+                           HorizontalAlignment="Center" Margin="0,4,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Add popup -->
+        <Popup x:Name="AddPopup" PlacementTarget="{Binding ElementName=AddButton}" Placement="Bottom"
+               VerticalOffset="8" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+            <Border Background="{DynamicResource SurfaceElevated}" CornerRadius="16" Padding="6" Width="196"
+                    BorderThickness="0">
+                <StackPanel>
+                    <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" Padding="11,9"
+                            Command="{Binding AddFromTextCommand}" Click="CloseAddPopup">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE71B;" FontFamily="{DynamicResource IconFont}" FontSize="13"
+                                       Foreground="{DynamicResource Primary}" VerticalAlignment="Center" />
+                            <TextBlock Text="sar:// link" Margin="10,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" Padding="11,9"
+                            Command="{Binding AddFromFileCommand}" Click="CloseAddPopup">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8E5;" FontFamily="{DynamicResource IconFont}" FontSize="13"
+                                       Foreground="{DynamicResource Primary}" VerticalAlignment="Center" />
+                            <TextBlock Text="From file" Margin="10,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" Padding="11,9"
+                            Command="{Binding AddSubscriptionCommand}" Click="CloseAddPopup">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE895;" FontFamily="{DynamicResource IconFont}" FontSize="13"
+                                       Foreground="{DynamicResource Primary}" VerticalAlignment="Center" />
+                            <TextBlock Text="Subscription" Margin="10,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" Padding="11,9"
+                            Command="{Binding AddManualCommand}" Click="CloseAddPopup">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE70F;" FontFamily="{DynamicResource IconFont}" FontSize="13"
+                                       Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
+                            <TextBlock Text="Manual" Margin="10,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>
