@@ -1,22 +1,30 @@
 param(
-    [string]$Destination = (Join-Path (Split-Path -Parent $PSScriptRoot) "third_party\sp")
+    [string]$Destination = (Join-Path (Split-Path -Parent $PSScriptRoot) "third_party\sp"),
+    [string]$Version = "1.3.0",
+    [string]$ExpectedSha256 = "3c149e575fc3614cc184030b6a5188dc57f3d9c5cb91a264de6206d4416e5338"
 )
 
 $ErrorActionPreference = "Stop"
-$api = "https://api.github.com/repos/TrustTunnel/TrustTunnelClient/releases/latest"
-$headers = @{ "User-Agent" = "SpUI-setup" }
-
-Write-Host "Looking up the latest TrustTunnel Client release..."
-$release = Invoke-RestMethod -Uri $api -Headers $headers
-$asset = $release.assets | Where-Object { $_.name -like "*windows-x86_64*.zip" } | Select-Object -First 1
-if (-not $asset) { throw "No windows-x86_64 zip asset in $($release.tag_name)" }
+$assetName = "trusttunnel_client-v$Version-windows-x86_64.zip"
+$url = "https://github.com/TrustTunnel/TrustTunnelClient/releases/download/v$Version/$assetName"
+$headers = @{ "User-Agent" = "SarProto-Windows-Setup" }
 
 $temp = Join-Path ([System.IO.Path]::GetTempPath()) ("sp-engine-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force $temp | Out-Null
 try {
-    $zip = Join-Path $temp "engine.zip"
-    Write-Host "Downloading $($asset.name) ($([math]::Round($asset.size / 1MB, 1)) MB)..."
-    Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zip -Headers $headers
+    $zip = Join-Path $temp $assetName
+    Write-Host "Downloading TrustTunnel Client v$Version ($assetName)..."
+    Invoke-WebRequest -Uri $url -OutFile $zip -Headers $headers
+
+    if (-not [string]::IsNullOrWhiteSpace($ExpectedSha256)) {
+        $actual = (Get-FileHash -Algorithm SHA256 -Path $zip).Hash.ToLowerInvariant()
+        $expected = $ExpectedSha256.Trim().ToLowerInvariant()
+        if ($actual -ne $expected) {
+            throw "SHA-256 mismatch for $assetName (expected $expected, got $actual)"
+        }
+        Write-Host "Verified SHA-256: $actual"
+    }
+
     $extract = Join-Path $temp "extract"
     Expand-Archive -Path $zip -DestinationPath $extract -Force
     $exe = Get-ChildItem $extract -Recurse -Filter "trusttunnel_client.exe" | Select-Object -First 1
@@ -27,13 +35,14 @@ try {
         "trusttunnel_client.exe" = "sp_client.exe"
         "wintun.dll" = "wintun.dll"
         "LICENSE.txt" = "LICENSE.txt"
+        "LICENSE" = "LICENSE.txt"
         "WINTUN_LICENSE.txt" = "WINTUN_LICENSE.txt"
     }
     foreach ($sourceName in $files.Keys) {
         $source = Join-Path $exe.DirectoryName $sourceName
         if (Test-Path $source) { Copy-Item $source (Join-Path $Destination $files[$sourceName]) -Force }
     }
-    Write-Host "Installed TrustTunnel Client $($release.tag_name) into $Destination"
+    Write-Host "Installed TrustTunnel Client v$Version into $Destination"
 }
 finally {
     Remove-Item $temp -Recurse -Force -ErrorAction SilentlyContinue

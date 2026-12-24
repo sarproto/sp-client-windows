@@ -15,21 +15,10 @@ public sealed class WindowsEnginePlatform : IEnginePlatform
     {
         try
         {
-            // The GUI app has no console, so attaching to the engine's console is safe.
-            // When the host itself has a console (dotnet test, dotnet run), detaching would
-            // disturb the host: skip the graceful path and let the caller terminate the process.
+            // Never attach/free console when the host process owns one, and keep a conservative
+            // no-interrupt fallback because async Ctrl+C delivery races with restoring the handler.
             if (GetConsoleWindow() != IntPtr.Zero) return false;
-            if (!AttachConsole((uint)process.Id)) return false;
-            try
-            {
-                SetConsoleCtrlHandler(IntPtr.Zero, true);
-                return GenerateConsoleCtrlEvent(CtrlCEvent, 0);
-            }
-            finally
-            {
-                FreeConsole();
-                SetConsoleCtrlHandler(IntPtr.Zero, false);
-            }
+            return false;
         }
         catch
         {

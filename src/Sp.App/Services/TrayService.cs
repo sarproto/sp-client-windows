@@ -1,6 +1,8 @@
+using System.Collections.Specialized;
 using System.Drawing;
 using System.Windows;
 using Sp.App;
+using Sp.Core.Models;
 using WinForms = System.Windows.Forms;
 
 namespace Sp.App.Services;
@@ -11,8 +13,13 @@ public sealed class TrayService : IDisposable
     private readonly WinForms.NotifyIcon _notifyIcon;
     private readonly WinForms.ContextMenuStrip _menu;
     private readonly MainWindow _window;
+    private readonly Action<ConnectionStatus> _statusHandler;
+    private readonly NotifyCollectionChangedEventHandler _profilesHandler;
+    private readonly Icon? _extractedIcon;
+    private Font? _boldFont;
     private bool _closeHintShown;
-    private Core.Models.ConnectionState _lastState = Core.Models.ConnectionState.Disconnected;
+    private bool _disposed;
+    private ConnectionState _lastState = ConnectionState.Disconnected;
 
     public TrayService(MainWindow window)
     {
@@ -21,33 +28,40 @@ public sealed class TrayService : IDisposable
         _menu.Opening += (_, _) => RebuildMenu();
         _notifyIcon = new WinForms.NotifyIcon
         {
-            Text = "Sp UI",
+            Text = "SarProto",
             Visible = true,
             ContextMenuStrip = _menu,
         };
         try
         {
-            _notifyIcon.Icon = Icon.ExtractAssociatedIcon(AppServices.Privileges.ExecutablePath)
-                               ?? SystemIcons.Application;
+            _extractedIcon = Icon.ExtractAssociatedIcon(AppServices.Privileges.ExecutablePath);
+            _notifyIcon.Icon = _extractedIcon ?? SystemIcons.Application;
         }
         catch
         {
             _notifyIcon.Icon = SystemIcons.Application;
         }
         _notifyIcon.DoubleClick += (_, _) => ShowWindow();
-        RebuildMenu();
 
-        AppServices.Connection.StatusChanged += status => Application.Current?.Dispatcher.BeginInvoke(() =>
+        _statusHandler = status => Application.Current?.Dispatcher.BeginInvoke(() =>
         {
+            if (_disposed) return;
             UpdateTooltip();
             if (status.State == _lastState) return;
             _lastState = status.State;
-            if (status.State == Core.Models.ConnectionState.Connected)
-                ShowNotification("Connected", $"{status.ProfileName} · {(status.Mode == Core.Models.ConnectionMode.Tun ? "TUN" : "Proxy")}");
-            else if (status.State == Core.Models.ConnectionState.Error)
+            if (status.State == ConnectionState.Connected)
+                ShowNotification("Connected", $"{status.ProfileName} · {(status.Mode == ConnectionMode.Tun ? "TUN" : "Proxy")}");
+            else if (status.State == ConnectionState.Error)
                 ShowNotification("Connection lost", status.Error ?? "Failed to connect");
         });
-        AppServices.State.Profiles.CollectionChanged += (_, _) => Application.Current?.Dispatcher.BeginInvoke(RebuildMenu);
+        _profilesHandler = (_, _) => Application.Current?.Dispatcher.BeginInvoke(() =>
+        {
+            if (!_disposed) RebuildMenu();
+        });
+
+        AppServices.Connection.StatusChanged += _statusHandler;
+        AppServices.State.Profiles.CollectionChanged += _profilesHandler;
+        RebuildMenu();
         UpdateTooltip();
     }
 
@@ -57,21 +71,37 @@ public sealed class TrayService : IDisposable
         _window.Activate();
     }
 
+    private void ClearMenuItems()
+    {
+        foreach (WinForms.ToolStripItem item in _menu.Items)
+            item.Dispose();
+        _menu.Items.Clear();
+        _boldFont?.Dispose();
+        _boldFont = null;
+    }
+
     private void RebuildMenu()
     {
-        _menu.Items.Clear();
-        var show = new WinForms.ToolStripMenuItem("Open Sp UI");
-        show.Font = new Font(show.Font, System.Drawing.FontStyle.Bold);
+        ClearMenuItems();
+        var show = new WinForms.ToolStripMenuItem("Open SarProto");
+        _boldFont = new Font(show.Font, System.Drawing.FontStyle.Bold);
+        show.Font = _boldFont;
         show.Click += (_, _) => ShowWindow();
         _menu.Items.Add(show);
         _menu.Items.Add(new WinForms.ToolStripSeparator());
 
         var status = AppServices.Connection.GetStatus();
-        var toggle = new WinForms.ToolStripMenuItem(
-            status.State == Core.Models.ConnectionState.Connected ? "Disconnect" : "Connect");
+        var isBusy = status.State is ConnectionState.Connecting or ConnectionState.Reconnecting or ConnectionState.Disconnecting;
+        var toggleLabel = status.State == ConnectionState.Connected
+            ? "Disconnect"
+            : isBusy
+                ? "Cancel"
+                : "Connect";
+        var toggle = new WinForms.ToolStripMenuItem(toggleLabel);
         toggle.Click += async (_, _) =>
         {
-            if (AppServices.Connection.State == Core.Models.ConnectionState.Connected)
+            var cur = AppServices.Connection.State;
+            if (cur is ConnectionState.Connected or ConnectionState.Connecting or ConnectionState.Reconnecting or ConnectionState.Disconnecting)
                 await AppServices.Connection.DisconnectAsync();
             else if (AppServices.Main.Dashboard.CurrentProfile != null)
                 await AppServices.Main.Dashboard.ConnectProfileAsync(AppServices.Main.Dashboard.CurrentProfile);
@@ -127,11 +157,12 @@ public sealed class TrayService : IDisposable
         var status = AppServices.Connection.GetStatus();
         var text = status.State switch
         {
-            Core.Models.ConnectionState.Connected => $"Sp · connected · {status.ProfileName}",
-            Core.Models.ConnectionState.Connecting => "Sp · connecting…",
-            Core.Models.ConnectionState.Reconnecting => "Sp · reconnecting…",
-            Core.Models.ConnectionState.Error => "Sp · error",
-            _ => "Sp UI · not connected",
+            ConnectionState.Connected => $"SarProto · connected · {status.ProfileName}",
+            ConnectionState.Connecting => "SarProto · connecting…",
+            ConnectionState.Reconnecting => "SarProto · reconnecting…",
+            ConnectionState.Disconnecting => "SarProto · disconnecting…",
+            ConnectionState.Error => "SarProto · error",
+            _ => "SarProto · not connected",
         };
         try { _notifyIcon.Text = text.Length > 63 ? text[..63] : text; } catch { /* ignore */ }
     }
@@ -152,16 +183,22 @@ public sealed class TrayService : IDisposable
     {
         if (_closeHintShown) return;
         _closeHintShown = true;
-        ShowNotification("Sp UI", "The application is minimized to the tray and keeps running.");
+        ShowNotification("SarProto", "The application is minimized to the tray and keeps running.");
     }
 
     public void Dispose()
     {
+        if (_disposed) return;
+        _disposed = true;
         try
         {
+            AppServices.Connection.StatusChanged -= _statusHandler;
+            AppServices.State.Profiles.CollectionChanged -= _profilesHandler;
             _notifyIcon.Visible = false;
+            ClearMenuItems();
             _notifyIcon.Dispose();
             _menu.Dispose();
+            _extractedIcon?.Dispose();
         }
         catch { /* ignore */ }
     }

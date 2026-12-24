@@ -10,7 +10,7 @@ namespace Sp.App.Services;
 /// <summary>WPF implementation of the toolkit-neutral dialog contract.</summary>
 public sealed class DialogService(IClipboardService clipboard) : IDialogService
 {
-    private static Window? Owner => Application.Current?.MainWindow;
+    private static Window? Owner => Application.Current?.MainWindow is { IsVisible: true, IsLoaded: true } w ? w : null;
 
     public Profile? EditProfile(Profile? existing, string title = "")
     {

@@ -1,7 +1,8 @@
 <UserControl x:Class="Sp.App.Views.DashboardView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:controls="clr-namespace:Sp.App.Controls">
+             xmlns:controls="clr-namespace:Sp.App.Controls"
+             xmlns:pres="clr-namespace:Sp.Presentation;assembly=Sp.Presentation">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="94" />
@@ -50,7 +51,7 @@
                                  ToolTip="Browsers and everyday apps">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE774;" FontFamily="{DynamicResource IconFont}" FontSize="11.5" VerticalAlignment="Center" />
-                            <TextBlock Text="Apps &amp; Web" FontSize="11.5" Margin="6,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{x:Static pres:UiContract+Texts.AppsAndWeb}" FontSize="11.5" Margin="6,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </RadioButton>
                     <RadioButton GroupName="OrbMode" Style="{StaticResource SegmentRadio}"
@@ -58,7 +59,7 @@
                                  ToolTip="Whole device including games">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE7F4;" FontFamily="{DynamicResource IconFont}" FontSize="11.5" VerticalAlignment="Center" />
-                            <TextBlock Text="All Apps" FontSize="11.5" Margin="6,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{x:Static pres:UiContract+Texts.WholeDevice}" FontSize="11.5" Margin="6,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </RadioButton>
                 </StackPanel>

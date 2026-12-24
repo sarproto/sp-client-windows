@@ -83,7 +83,14 @@ public sealed class WpfThemeService : IThemeService
 
 public sealed class WpfAppLifecycle : IAppLifecycle
 {
-    public string Version => "1.0.0";
+    public string Version
+    {
+        get
+        {
+            var v = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version;
+            return v != null ? $"{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}" : "1.2.0";
+        }
+    }
     public string PlatformName => "Windows";
     public void Shutdown() => Application.Current?.Shutdown();
 }

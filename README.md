@@ -1,48 +1,39 @@
-# Sp UI
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sarproto/.github/main/assets/banners/sp-client-windows.svg" alt="SarProto for Windows" width="100%" />
+</p>
 
-A client for the **Sp** VPN protocol with a convenient Hiddify-style interface, detailed
-V2RayN-style routing and full protocol support powered by the official Sp Client engine.
-The interface is intentionally minimal: the main screen shows only the server, the connect button and
-the current speed, while detailed parameters and service actions live under "Advanced" and the menu.
+<p align="center">
+  <a href="https://github.com/sarproto/sp-client-windows/actions/workflows/ci.yml"><img src="https://github.com/sarproto/sp-client-windows/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/sarproto/sp-client-windows/releases/latest"><img src="https://img.shields.io/github/v/release/sarproto/sp-client-windows?color=5B8DEF&label=release" alt="Latest Release" /></a>
+  <a href="https://sarproto.github.io/clients/windows"><img src="https://img.shields.io/badge/docs-sarproto.github.io-8B5CF6" alt="Docs" /></a>
+  <img src="https://img.shields.io/badge/.NET-10.0-512BD4" alt=".NET 10" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-10D99B" alt="MIT License" /></a>
+</p>
 
-This repository contains the Windows version (WPF). The platform-independent core (`net10.0`) lives in
-the shared repository [sp-client-shared](https://github.com/sarproto/sp-client-shared) and is
-connected as the `shared/` git submodule. Porting to macOS, iOS and Android is described in
-[PORTING.md](https://github.com/sarproto/sp-client-shared/blob/main/docs/PORTING.md): only the
-UI head and the platform contracts are rewritten; business logic, routing, subscriptions and ViewModels
-are reused unchanged. Repositories of the upcoming ports:
-[sp-client-macos](https://github.com/sarproto/sp-client-macos),
-[sp-client-android](https://github.com/sarproto/sp-client-android),
-[sp-client-ios](https://github.com/sarproto/sp-client-ios).
+<p align="center">
+  <a href="https://sarproto.github.io/">Website</a> ·
+  <a href="https://sarproto.github.io/clients/windows">Docs</a> ·
+  <a href="https://github.com/sarproto/sp-panel">Panel</a> ·
+  <a href="https://github.com/sarproto/sarproto">Protocol</a> ·
+  <a href="https://github.com/sarproto/sp-client-macos">macOS</a> ·
+  <a href="https://github.com/sarproto/sp-client-android">Android</a> ·
+  <a href="https://github.com/sarproto/sp-client-ios">iOS</a> ·
+  <a href="https://github.com/sarproto/sp-client-shared">Shared Core</a>
+</p>
 
-![Sp UI](docs/screenshot-dark.png)
+# SarProto for Windows
+
+A modern, minimal open-source VPN client for Windows built with **WPF** and **.NET 10**. Powered by the portable [sp-client-shared](https://github.com/sarproto/sp-client-shared) core (`shared/` submodule) and the upstream [TrustTunnel Client](https://github.com/TrustTunnel/TrustTunnelClient) engine (Apache-2.0, v1.3.0).
 
 ## Features
 
 - **Two connection modes**
-  - **Proxy** — the official engine starts a local SOCKS5 listener, while the built-in router applies
-    routing rules to every connection and enables the Windows system proxy when needed. The router port
-    speaks both HTTP/HTTPS proxy and SOCKS5, so the system proxy works for browsers and regular apps.
-    No administrator rights required.
-  - **TUN** — a system tunnel through the Wintun virtual adapter: TCP, UDP and ICMP go through the VPN.
-    Requires administrator rights and uses the official split-tunneling mechanism.
-- **Full Sp support**: TCP/UDP/ICMP, HTTP/2 and HTTP/3 (QUIC), TLS fingerprints Chrome, Chrome
-  Canary, Safari, Firefox, OkHttp, OpenSSL, BoringSSL, anti-DPI, post-quantum TLS, client random
-  (`prefix/mask`), client random auth key, custom SNI, pinned certificates, multiple endpoint addresses,
-  DNS upstreams (plain/TCP/TLS/HTTPS/QUIC/sdns), HTTPS subscriptions with Basic Auth.
-- **Import**: `sar://?` deep link (versions 1 and 2, including subscription-only), Sp TOML
-  configurations (client and endpoint), subscription JSON, subscription URL, file, clipboard.
-- **Export**: `sar://` deep link and rules JSON.
-- **V2RayN-style routing**: ordered rules by domain/subdomains, keyword, regex, IP/CIDR (including
-  `geoip:ru`, `geoip:cn`, `geoip:private`), port/range, process name and TCP/UDP protocol. Actions are
-  VPN, direct or block. First match wins; the local network is handled separately. Includes route
-  checking, quick presets and import/export.
-- **Profiles and subscriptions**: groups, notes, ping, subscription auto-update, password encryption
-  via DPAPI.
-- **Convenient UI**: dark/light/system theme, large connection status, live speed chart, statistics,
-  filterable log, system tray, autostart, notifications, quick actions.
-- **Reliability**: crash recovery (system proxy, hung engine), auto-reconnect, kill switch, port
-  availability checks, rotating logs.
+  - **Proxy (`Apps & Web`)** — starts a local SOCKS5 listener on the engine while the built-in mixed HTTP/HTTPS + SOCKS5 router enforces routing rules and configures the Windows WinINet system proxy. No administrator rights required.
+  - **TUN (`Whole Device`)** — full-device tunnel via Wintun supporting TCP, UDP, and ICMP with split-tunneling exclusions and optional kill switch.
+- **Protocol & anti-DPI support**: HTTP/2 and HTTP/3 (QUIC), TLS fingerprints (`chrome`, `chromecanary`, `safari`, `firefox`, `okhttp`, `openssl`, `boringssl`), post-quantum TLS, custom SNI, pinned certificates, multiple endpoint addresses, custom DNS upstreams, and HTTPS subscriptions with Basic Auth.
+- **Deep links & import**: accepts both `sar://` and `tt://` deep links (v1 and v2, including subscription-only), TOML configs (client and endpoint), subscription JSON, URL, file, and clipboard.
+- **V2RayN-style routing**: ordered rules by domain/subdomain, keyword, regex, IP/CIDR (`geoip:ru`, `geoip:cn`, `geoip:private`), port/range, process name, and TCP/UDP protocol — actions: **VPN**, **direct**, **block**.
+- **Security & reliability**: DPAPI secret encryption (`CRYPTPROTECT_UI_FORBIDDEN`), ACL-restricted single-instance named pipe, crash recovery, auto-reconnect, auto-connect server selector, kill switch, rotating logs, system tray with cancel/disconnect support, and dark/light/system themes.
 
 ## Screenshots
 
@@ -54,188 +45,63 @@ are reused unchanged. Repositories of the upcoming ports:
 | --- | --- | --- |
 | ![](docs/screenshot-servers.png) | ![](docs/screenshot-routing.png) | ![](docs/screenshot-logs.png) |
 
-## Quick start
+## Installation
 
-1. Build the project (see below): the self-contained build will appear in `publish\SpUI.exe`.
-2. Run the app. The `sp_client.exe` engine and `wintun.dll` live in `third_party\sp`
-   and are copied to the `engine` folder next to the application; the engine can also be downloaded
-   again in **Settings → Engine**.
-3. Add a server:
-   - **From a sar:// link** — paste the deep link issued by the endpoint;
-   - **From a file** — a client or endpoint TOML configuration;
-   - **Subscription URL** — `https://user:pass@vpn.example.com/subscription`;
-   - **Manually** — hostname, addresses, username, password and TLS parameters.
-4. Click **Connect**. In Proxy mode the system proxy is enabled automatically; in TUN mode the app asks
-   to restart with administrator rights.
-5. Configure rules on the **Routing** page. In Proxy mode they apply instantly; in TUN mode they are
-   compiled into the official engine exclusions (domains, IP/CIDR, ports).
+Download `sp-client-windows-win-x64.zip` from [Releases](https://github.com/sarproto/sp-client-windows/releases/latest) and verify its SHA-256 against `SHA256SUMS.txt`.
 
-## Modes
+1. Extract the entire archive to a writable folder (do not run from inside the zip).
+2. Run `SpUI.exe`. Current builds are unsigned, so Windows SmartScreen may show a warning — choose **More info → Run anyway**.
+3. Add a server by pasting a `sar://` or `tt://` link, importing a TOML file, or adding a subscription URL.
+4. Click the orb to connect. **TUN** mode requests UAC elevation and uses the bundled Wintun driver.
 
-### Proxy (default)
+## Build and test
 
-```text
-App/browser → system proxy 127.0.0.1:10808 (HTTP + SOCKS5)
-            → Sp UI mixed router (rules)
-            → official engine SOCKS5 127.0.0.1:10809
-            → Sp endpoint (HTTP/2/3, TLS)
-```
-
-Pros: no administrator rights needed, all rules work (domains, processes, blocking), changes apply
-instantly. The router port accepts both HTTP/HTTPS (CONNECT) and SOCKS5, so the Windows system proxy
-works with browsers and most applications without extra configuration.
-Limitation: not every program uses the system proxy; games, QUIC and system UDP need TUN.
-
-### TUN
-
-The official engine creates a Wintun adapter and configures routes and DNS. HTTP/2 and HTTP/3,
-TCP/UDP/ICMP, kill switch and split-tunneling via exclusions are supported. Process/regex/block rules
-are not available in this mode — the UI warns about it.
-
-## Routing
-
-Rules are checked top to bottom; the first match decides the action. Supported:
-
-| Type | Example | Notes |
-| --- | --- | --- |
-| Domain and subdomains | `example.com, *.example.net` | `example.com` includes subdomains |
-| Keyword | `tiktok` | substring in the domain |
-| Regex | `^ads\..*\.com$` | .NET regex, 250 ms timeout |
-| IP / CIDR | `10.0.0.0/8, geoip:ru` | IPv4/IPv6, built-in RU/CN/private lists |
-| Port | `443, 8000-8100` | TCP/UDP filter separately |
-| Process | `chrome, qbit*` | resolved from the connection owner |
-
-Actions: **VPN**, **direct**, **block**. Ready-made presets: "Everything via VPN", "Selected sites
-only", "Russian sites direct", "Social networks via VPN", "Block ads", "Block QUIC", "Local network",
-"Torrents direct", "Telegram direct".
-
-> IP/CIDR rules in Proxy mode trigger when the application sends an IP address to the proxy. If the
-> application sends a domain, use domain rules — local DNS resolution is not performed to avoid leaks.
-> In TUN mode IP rules are handled by the official engine at the routing level.
-
-> In TUN mode the official engine understands only domains, IP/CIDR and ports. Other rules are skipped
-> with a warning; use Proxy mode for the full rule set.
-
-## Configuration and storage
-
-All data lives in `%LocalAppData%\SpUI` (the directory can be overridden with the
-`SPUI_HOME` environment variable, and the single-instance mutex/pipe name with
-`SPUI_INSTANCE`, for example for automation or isolated runs):
-
-- `settings.json` — application settings;
-- `profiles.json` — servers; passwords and subscription URLs are encrypted with Windows DPAPI (current user);
-- `routing.json` — rules;
-- `runtime\` — temporary engine TOML configurations;
-- `logs\` — rotating logs;
-- `engine\` — downloaded engine (used when the bundled one is unavailable).
-
-The JSON format is the same on every platform; macOS/iOS/Android use Keychain or Android Keystore
-instead of DPAPI (see `ISecretProtector` in
-[PORTING.md](https://github.com/sarproto/sp-client-shared/blob/main/docs/PORTING.md)).
-
-## Build
-
-Requirements: Windows 10/11 x64, .NET SDK 10 or 11. The shared code is connected as the `shared/` git submodule.
+Requirements: Windows 10/11 x64 and .NET 10 SDK.
 
 ```powershell
 git clone --recursive https://github.com/sarproto/sp-client-windows.git
 cd sp-client-windows
-# if the repository was cloned without --recursive:
+# if cloned without --recursive:
 git submodule update --init --recursive
 
 dotnet build SpUI.slnx -c Release
-dotnet run --project src\Sp.App -c Release
+dotnet test SpUI.slnx -c Release --no-build
+python shared/scripts/check-ui-contract.py --repo .
 ```
 
-Publishing (self-contained, no .NET installation required on the target machine):
+Publish a self-contained `win-x64` bundle:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\publish.ps1
 ```
 
-Or manually:
+To fetch the pinned TrustTunnel Client v1.3.0 engine with SHA-256 verification:
 
 ```powershell
-dotnet publish src\Sp.App\Sp.App.csproj -c Release -r win-x64 --self-contained true -o publish
+powershell -ExecutionPolicy Bypass -File scripts\fetch-engine.ps1
 ```
 
-`publish` will contain the exe, the .NET runtime dependencies and the `engine` folder with the official
-client and `wintun.dll`. If the `engine` folder is missing, run `scripts\fetch-engine.ps1` to download
-the official Sp Client.
-
-## Tests
-
-```powershell
-dotnet test SpUI.slnx
-```
-
-This repository contains the Windows-specific tests: DPAPI encryption (`SecretProtectorTests`), the
-WinINet system proxy (`SystemProxyTests`) and a smoke start of the official engine from
-`third_party\sp` (`EngineSmokeTests`).
-
-The portable core, deep links (both versions, certificates, DNS, TLS profiles), TOML import,
-subscriptions, routing rules, TUN exclusion compilation, the mixed HTTP/SOCKS5 router
-(proxy/direct/block, HTTP CONNECT, HTTP GET, UDP), the portable `ConnectionController` and ViewModels
-on fully in-memory platforms (`TestDoubles.cs` / `TestHarness`), the end-to-end `DesktopVpnBackend`
-start with the fake engine and router, and the absence of WPF/WinForms/Windows adapters in the portable
-assemblies (`ArchitectureTests.cs`) are covered by the tests in
-[sp-client-shared](https://github.com/sarproto/sp-client-shared)
-(`dotnet test Sp.Shared.slnx`, 75 tests). Its `tests\Sp.FakeEngine` is a small fake
-engine for testing without a real server — it is not used in the shipped application.
+The portable core, deep links, routing compiler, mixed HTTP/SOCKS5 router, UDP relay, and ViewModels are covered by 100 unit tests in [sp-client-shared](https://github.com/sarproto/sp-client-shared).
 
 ## Architecture
 
-```text
-UI head (rewritten per platform)
-  Sp.App (WPF, net10.0-windows) ── XAML screens, themes, tray, WPF dialogs, composition root
-        │
-Portable layer (plain net10.0 libraries)
-  Sp.Presentation ── ViewModels, commands, UI service contracts, PresentationServices
-  Sp.AppLogic     ── ConnectionController: session, proxy, auto-reconnect, subscriptions
-  Sp.Desktop      ── DesktopVpnBackend: engine + local router (desktop backend)
-  Sp.Engine       ── official engine discovery/download/launch, log parsing
-  Sp.Routing      ── mixed HTTP/SOCKS5 server, rules, UDP relay, statistics
-  Sp.Core         ── models, deep links, TOML, subscriptions, stores and platform contracts
-        │
-Platform adapters
-  Sp.Platform.Windows (net10.0-windows) ── DPAPI, WinINet, UAC, Registry, Wintun, process PID lookup
-  upcoming: Platform.Mac / Platform.iOS / Platform.Android + UI head on MAUI/Avalonia/SwiftUI/Compose
-```
+- `src/Sp.App` (`net10.0-windows`) — WPF UI, XAML views, themes, tray service, dialogs, composition root.
+- `src/Sp.Platform.Windows` (`net10.0-windows`) — DPAPI, WinINet system proxy, UAC elevation, Registry autostart/protocol handlers (`sar://` & `tt://`), Wintun integration, IPv4/IPv6 process resolver.
+- `shared/` (`sp-client-shared`, `net10.0`) — `Sp.Core`, `Sp.Engine`, `Sp.Routing`, `Sp.Desktop`, `Sp.AppLogic`, `Sp.Presentation`.
 
-The portable layer projects live in the `shared\src` submodule (the `sp-client-shared` repository).
+Full documentation is available at [https://sarproto.github.io/clients/windows](https://sarproto.github.io/clients/windows).
 
-The key boundary is `IVpnBackend`/`IVpnSession`: `ConnectionController` does not know how the VPN is
-brought up. On desktop it is `DesktopVpnBackend` (official engine + router); on iOS/Android it is
-replaced by an implementation on top of `NEPacketTunnelProvider`/`VpnService` with the embedded
-Sp library. All other platform operations (secrets, system proxy, privileges, autostart,
-`sar://`, processes, TUN traffic, dialogs, clipboard, themes) are isolated behind contracts from
-`Sp.Core.Platform` and `Sp.Presentation.Services`. The detailed contract map, the
-macOS/iOS/Android mapping table and the step-by-step porting checklist are in
-[PORTING.md](https://github.com/sarproto/sp-client-shared/blob/main/docs/PORTING.md).
+## Configuration storage
 
-The official engine is [Sp Client](https://github.com/TrustTunnel/TrustTunnelClient) (Apache-2.0).
-It provides the transport and full protocol support, while the application manages configuration,
-routing and system integration.
+Data is stored under `%LocalAppData%\SpUI` (override with `SPUI_HOME`; isolate single-instance mutex/pipe with `SPUI_INSTANCE`):
 
-## Limitations
+- `settings.json` — application preferences;
+- `profiles.json` — server profiles (secrets encrypted with Windows DPAPI);
+- `routing.json` — ordered routing rules;
+- `runtime\` — generated engine TOML configs;
+- `logs\` — rotating logs;
+- `engine\` — downloaded TrustTunnel Client binary.
 
-- TUN mode requires administrator rights and a free Wintun adapter.
-- Process, regex and block rules are not supported by the engine in TUN mode (use Proxy).
-- In Proxy mode the system proxy only affects programs that use WinINet/system settings; for others,
-  set SOCKS5 `127.0.0.1:10808` manually.
-- HTTP/3 (QUIC) is enabled per profile; if the network blocks UDP, use HTTP/2.
-- This application is unofficial; the protocol and engine belong to the Sp project.
+## Attribution & License
 
-## Installation
-
-The release zip is a self-contained portable bundle (no .NET installation required):
-
-1. Extract the whole archive to a writable folder (do not run the exe from inside the zip).
-2. Run `SpUI.exe`. The build is currently unsigned, so SmartScreen may show
-   «Windows protected your PC» — choose **More info → Run anyway**.
-3. TUN mode asks for administrator rights and needs the bundled Wintun driver.
-
-## License
-
-The application code is MIT. The official engine is Apache-2.0, Wintun uses its own WireGuard license.
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Application source code is licensed under the **MIT License** ([LICENSE](LICENSE)). The bundled **TrustTunnel Client** engine (v1.3.0, AdGuard Software Limited / TrustTunnel) is licensed under **Apache-2.0**, and **Wintun** uses its WireGuard license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

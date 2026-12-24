@@ -1,17 +1,17 @@
 # Third-party notices
 
-## Sp Client
+## TrustTunnel Client
 
 - Project: https://github.com/TrustTunnel/TrustTunnelClient
 - License: Apache License 2.0
-- Copyright: Sp / AdGuard
+- Copyright: AdGuard Software Limited / TrustTunnel
 - Files: `third_party/sp/sp_client.exe`, embedded copy in `engine/`
 - License text: `third_party/sp/LICENSE.txt`
 
-The official client is used as the Sp protocol engine (transport, TCP/UDP/ICMP tunneling,
-HTTP/2 and HTTP/3, TLS fingerprinting, split tunnelling, kill switch, DNS handling). Sp UI
-supervises the engine and generates its configuration; it does not modify or redistribute the engine
-under a different license.
+The upstream TrustTunnel Client (v1.3.0) is used as the transport engine (TCP/UDP/ICMP tunneling,
+HTTP/2 and HTTP/3, TLS fingerprinting, split tunnelling, kill switch, DNS handling). SarProto for
+Windows supervises the engine and generates its configuration; it does not modify or redistribute
+the engine under a different license.
 
 ## Wintun
 
@@ -19,7 +19,7 @@ under a different license.
 - License: see `third_party/sp/WINTUN_LICENSE.txt` (WireGuard project license with exception)
 - Files: `third_party/sp/wintun.dll`, embedded copy in `engine/`
 
-Wintun is loaded by the official Sp client for TUN mode.
+Wintun is loaded by TrustTunnel Client for TUN mode.
 
 ## Tomlyn
 
@@ -39,4 +39,4 @@ Wintun is loaded by the official Sp client for TUN mode.
 
 ## Application code
 
-Sp UI source code is provided under the MIT License (see `LICENSE`).
+SarProto for Windows (`sp-client-windows`) source code is provided under the MIT License (see `LICENSE`).

@@ -59,6 +59,18 @@
                 </Grid>
             </Border>
 
+            <Border Style="{StaticResource Row}"
+                    Visibility="{Binding AutoConnect, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <TextBlock Text="Auto-connect server" FontSize="12.5"
+                               Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" />
+                    <ComboBox HorizontalAlignment="Right" MinWidth="170"
+                              ItemsSource="{Binding AutoConnectChoices}"
+                              SelectedItem="{Binding SelectedAutoConnect, Mode=TwoWay}"
+                              DisplayMemberPath="Name" />
+                </Grid>
+            </Border>
+
             <Border Style="{StaticResource Row}">
                 <Grid>
                     <StackPanel Orientation="Horizontal">
@@ -193,6 +205,7 @@
                     </StackPanel>
                 </Expander.Header>
                 <StackPanel>
+                    <TextBlock Text="{Binding EngineStatus}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,2" />
                     <TextBlock Text="{Binding EngineVersion}" Style="{StaticResource Muted}" FontSize="11.5" Margin="0,0,0,8" />
                     <WrapPanel>
                         <Button Style="{StaticResource ChipButton}" Command="{Binding LocateEngineCommand}"
@@ -221,6 +234,7 @@
                     </WrapPanel>
                     <StackPanel Margin="0,10,0,0"
                                 Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{Binding DownloadStatus}" Style="{StaticResource Muted}" FontSize="11" Margin="0,0,0,4" />
                         <ProgressBar Value="{Binding DownloadProgress, Mode=OneWay}" Maximum="100" />
                     </StackPanel>
                 </StackPanel>

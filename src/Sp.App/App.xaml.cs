@@ -182,7 +182,9 @@ public partial class App : Application
             if (profile == null && AppServices.State.Settings.AutoConnect)
             {
                 var autoId = AppServices.State.Settings.AutoConnectProfileId;
-                if (autoId != null) profile = AppServices.State.FindProfile(autoId.Value);
+                profile = autoId != null
+                    ? AppServices.State.FindProfile(autoId.Value)
+                    : AppServices.State.SelectedProfile;
             }
 
             if (profile != null)
@@ -335,8 +337,13 @@ public partial class App : Application
             {
                 try
                 {
-                    await using var server = new NamedPipeServerStream(_pipeName, PipeDirection.In, 1,
-                        PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+                    var security = new PipeSecurity();
+                    var userSid = System.Security.Principal.WindowsIdentity.GetCurrent().User;
+                    if (userSid != null)
+                        security.AddAccessRule(new PipeAccessRule(userSid, PipeAccessRights.ReadWrite,
+                            System.Security.AccessControl.AccessControlType.Allow));
+                    await using var server = NamedPipeServerStreamAcl.Create(_pipeName, PipeDirection.In, 1,
+                        PipeTransmissionMode.Byte, PipeOptions.Asynchronous, 0, 0, security);
                     await server.WaitForConnectionAsync(token).ConfigureAwait(false);
                     using var reader = new StreamReader(server, Encoding.UTF8);
                     var json = await reader.ReadToEndAsync(token).ConfigureAwait(false);
@@ -429,7 +436,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         Exiting = true;
-        try { AppServices.Connection.DisconnectAsync().GetAwaiter().GetResult(); } catch { /* ignore */ }
+        try { Task.Run(() => AppServices.Connection.DisconnectAsync()).Wait(TimeSpan.FromSeconds(3)); } catch { /* ignore */ }
         try { AppServices.Tray?.Dispose(); } catch { /* ignore */ }
         try { AppServices.Main?.Dispose(); } catch { /* ignore */ }
         try { _pipeCts?.Cancel(); } catch { /* ignore */ }

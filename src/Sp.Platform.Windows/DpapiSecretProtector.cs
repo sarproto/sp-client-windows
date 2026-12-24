@@ -8,6 +8,7 @@ namespace Sp.Platform.Windows;
 public sealed class DpapiSecretProtector : ISecretProtector
 {
     private const string Prefix = "dpapi1:";
+    private const int CryptProtectUiForbidden = 0x1;
 
     public string Protect(string? value)
     {
@@ -22,7 +23,7 @@ public sealed class DpapiSecretProtector : ISecretProtector
             Marshal.Copy(data, 0, input.Data, data.Length);
             try
             {
-                if (!CryptProtectData(ref input, "SpUI", IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, 0, ref output))
+                if (!CryptProtectData(ref input, "Sp", IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, CryptProtectUiForbidden, ref output))
                     throw new InvalidOperationException("CryptProtectData failed: " + Marshal.GetLastWin32Error());
                 var encrypted = new byte[output.Size];
                 Marshal.Copy(output.Data, encrypted, 0, output.Size);
@@ -34,8 +35,9 @@ public sealed class DpapiSecretProtector : ISecretProtector
                 if (output.Data != IntPtr.Zero) LocalFree(output.Data);
             }
         }
-        catch
+        catch (Exception ex)
         {
+            Sp.Core.Utils.AppLog.Warn("security", "DPAPI Protect failed, falling back to Base64: " + ex.Message);
             return new Base64SecretProtector().Protect(value);
         }
     }
@@ -55,7 +57,7 @@ public sealed class DpapiSecretProtector : ISecretProtector
             var output = new DataBlob();
             try
             {
-                if (!CryptUnprotectData(ref input, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, 0, ref output))
+                if (!CryptUnprotectData(ref input, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, CryptProtectUiForbidden, ref output))
                     return "";
                 var data = new byte[output.Size];
                 Marshal.Copy(output.Data, data, 0, output.Size);

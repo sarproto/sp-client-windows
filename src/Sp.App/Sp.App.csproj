@@ -15,11 +15,11 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
     <PublishSingleFile>false</PublishSingleFile>
-    <Version>1.1.0</Version>
-    <FileVersion>1.1.0.0</FileVersion>
+    <Version>1.2.0</Version>
+    <FileVersion>1.2.0.0</FileVersion>
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
-    <AssemblyTitle>Sp UI</AssemblyTitle>
-    <Description>Windows WPF host for Sp UI. Business logic lives in portable projects.</Description>
+    <AssemblyTitle>Sp</AssemblyTitle>
+    <Description>Windows WPF client for SarProto / Sp VPN. Business logic lives in shared portable libraries.</Description>
   </PropertyGroup>
 
   <ItemGroup>

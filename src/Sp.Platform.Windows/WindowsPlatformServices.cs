@@ -114,6 +114,7 @@ public sealed class WindowsProtocolService(IPrivilegeService privileges) : IUrlP
     {
         foreach (var scheme in Schemes)
         {
+            if (!IsSchemeRegistered(scheme)) continue;
             try { Registry.CurrentUser.DeleteSubKeyTree($@"Software\Classes\{scheme}", false); } catch { /* ignore */ }
         }
     }
