@@ -22,10 +22,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\..\third_party\saturn\saturn_client.exe"
-             Link="engine\saturn_client.exe" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\third_party\saturn\saturn-client.exe"
+             Link="engine\saturn-client.exe" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\third_party\saturn\wintun.dll"
              Link="engine\wintun.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\saturn\target\release\saturn-server.exe"
+             Link="engine\saturn-server.exe" CopyToOutputDirectory="PreserveNewest"
+             Condition="Exists('..\..\..\saturn\target\release\saturn-server.exe')" />
   </ItemGroup>
 
   <ItemGroup>

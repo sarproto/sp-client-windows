@@ -16,8 +16,8 @@ dotnet publish (Join-Path $root "src\Saturn.App\Saturn.App.csproj") `
     -p:PublishReadyToRun=false `
     -o $output
 
-if (-not (Test-Path (Join-Path $output "engine\saturn_client.exe"))) {
-    throw "Publish finished, but engine\saturn_client.exe is missing. Run scripts\fetch-engine.ps1 and retry."
+if (-not (Test-Path (Join-Path $output "engine\saturn-client.exe"))) {
+    throw "Publish finished, but engine\saturn-client.exe is missing. Run scripts\fetch-engine.ps1 and retry."
 }
 
 Write-Host "Done: $output"

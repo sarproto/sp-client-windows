@@ -23,7 +23,7 @@
 
 # Saturn for Windows
 
-A modern, minimal open-source VPN client for Windows built with **WPF** and **.NET 10**. Powered by the portable [saturn-client-shared](https://github.com/saturn-vpn/saturn-client-shared) core (`shared/` submodule) and the upstream [TrustTunnel Client](https://github.com/TrustTunnel/TrustTunnelClient) engine (Apache-2.0, v1.3.0).
+A modern, minimal open-source VPN client for Windows built with **WPF** and **.NET 10**. Powered by the portable [saturn-client-shared](https://github.com/saturn-vpn/saturn-client-shared) core (`shared/` submodule) and the upstream [Saturn Client](https://github.com/saturn-vpn/saturn) engine (Apache-2.0, v1.3.0).
 
 ## Features
 
@@ -31,7 +31,7 @@ A modern, minimal open-source VPN client for Windows built with **WPF** and **.N
   - **Proxy (`Apps & Web`)** — starts a local SOCKS5 listener on the engine while the built-in mixed HTTP/HTTPS + SOCKS5 router enforces routing rules and configures the Windows WinINet system proxy. No administrator rights required.
   - **TUN (`Whole Device`)** — full-device tunnel via Wintun supporting TCP, UDP, and ICMP with split-tunneling exclusions and optional kill switch.
 - **Protocol & anti-DPI support**: HTTP/2 and HTTP/3 (QUIC), TLS fingerprints (`chrome`, `chromecanary`, `safari`, `firefox`, `okhttp`, `openssl`, `boringssl`), post-quantum TLS, custom SNI, pinned certificates, multiple endpoint addresses, custom DNS upstreams, and HTTPS subscriptions with Basic Auth.
-- **Deep links & import**: accepts both `saturn://` and `tt://` deep links (v1 and v2, including subscription-only), TOML configs (client and endpoint), subscription JSON, URL, file, and clipboard.
+- **Deep links & import**: accepts both `saturn://` deep links (v1 and v2, including subscription-only), TOML configs (client and endpoint), subscription JSON, URL, file, and clipboard.
 - **V2RayN-style routing**: ordered rules by domain/subdomain, keyword, regex, IP/CIDR (`geoip:ru`, `geoip:cn`, `geoip:private`), port/range, process name, and TCP/UDP protocol — actions: **VPN**, **direct**, **block**.
 - **Security & reliability**: DPAPI secret encryption (`CRYPTPROTECT_UI_FORBIDDEN`), ACL-restricted single-instance named pipe, crash recovery, auto-reconnect, auto-connect server selector, kill switch, rotating logs, system tray with cancel/disconnect support, and dark/light/system themes.
 
@@ -51,7 +51,7 @@ Download `saturn-client-windows-win-x64.zip` from [Releases](https://github.com/
 
 1. Extract the entire archive to a writable folder (do not run from inside the zip).
 2. Run `Saturn.exe`. Current builds are unsigned, so Windows SmartScreen may show a warning — choose **More info → Run anyway**.
-3. Add a server by pasting a `saturn://` or `tt://` link, importing a TOML file, or adding a subscription URL.
+3. Add a server by pasting a `saturn://` link, importing a TOML file, or adding a subscription URL.
 4. Click the orb to connect. **TUN** mode requests UAC elevation and uses the bundled Wintun driver.
 
 ## Build and test
@@ -75,7 +75,7 @@ Publish a self-contained `win-x64` bundle:
 powershell -ExecutionPolicy Bypass -File scripts\publish.ps1
 ```
 
-To fetch the pinned TrustTunnel Client v1.3.0 engine with SHA-256 verification:
+To fetch the pinned Saturn Client v1.3.0 engine with SHA-256 verification:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\fetch-engine.ps1
@@ -86,7 +86,7 @@ The portable core, deep links, routing compiler, mixed HTTP/SOCKS5 router, UDP r
 ## Architecture
 
 - `src/Saturn.App` (`net10.0-windows`) — WPF UI, XAML views, themes, tray service, dialogs, composition root.
-- `src/Saturn.Platform.Windows` (`net10.0-windows`) — DPAPI, WinINet system proxy, UAC elevation, Registry autostart/protocol handlers (`saturn://` & `tt://`), Wintun integration, IPv4/IPv6 process resolver.
+- `src/Saturn.Platform.Windows` (`net10.0-windows`) — DPAPI, WinINet system proxy, UAC elevation, Registry autostart/protocol handlers (`saturn://` & `saturn://`), Wintun integration, IPv4/IPv6 process resolver.
 - `shared/` (`saturn-client-shared`, `net10.0`) — `Saturn.Core`, `Saturn.Engine`, `Saturn.Routing`, `Saturn.Desktop`, `Saturn.AppLogic`, `Saturn.Presentation`.
 
 Full documentation is available at [https://saturn-vpn.github.io/clients/windows](https://saturn-vpn.github.io/clients/windows).
@@ -100,8 +100,8 @@ Data is stored under `%LocalAppData%\Saturn` (override with `SATURN_HOME`; isola
 - `routing.json` — ordered routing rules;
 - `runtime\` — generated engine TOML configs;
 - `logs\` — rotating logs;
-- `engine\` — downloaded TrustTunnel Client binary.
+- `engine\` — downloaded Saturn Client binary.
 
 ## Attribution & License
 
-Application source code is licensed under the **MIT License** ([LICENSE](LICENSE)). The bundled **TrustTunnel Client** engine (v1.3.0, AdGuard Software Limited / TrustTunnel) is licensed under **Apache-2.0**, and **Wintun** uses its WireGuard license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Application source code is licensed under the **MIT License** ([LICENSE](LICENSE)). The bundled **Saturn Client** engine (v1.3.0, Saturn VPN Contributors / Saturn) is licensed under **Apache-2.0**, and **Wintun** uses its WireGuard license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

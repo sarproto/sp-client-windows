@@ -136,9 +136,15 @@
                                       IsChecked="{Binding KillSwitch, Mode=TwoWay}" />
                     </Grid>
                     <Grid Margin="0,6">
-                        <TextBlock Text="Post-quantum TLS" FontSize="12.5" VerticalAlignment="Center" />
+                        <TextBlock Text="Stealth mode (H3/H2 decoy)" FontSize="12.5" VerticalAlignment="Center" />
                         <ToggleButton HorizontalAlignment="Right" Style="{StaticResource SwitchToggle}"
-                                      IsChecked="{Binding PostQuantum, Mode=TwoWay}" />
+                                      IsChecked="{Binding StealthMode, Mode=TwoWay}" />
+                    </Grid>
+                    <Grid Margin="0,6">
+                        <TextBlock Text="Default transport" FontSize="12.5" VerticalAlignment="Center" />
+                        <ComboBox HorizontalAlignment="Right" MinWidth="170"
+                                  ItemsSource="{Binding TransportOptions}"
+                                  SelectedIndex="{Binding DefaultTransportIndex, Mode=TwoWay}" />
                     </Grid>
                     <Grid Margin="0,6">
                         <TextBlock Text="Open saturn:// links" FontSize="12.5" VerticalAlignment="Center" />

@@ -89,7 +89,7 @@ public sealed class WindowsStartupService(IPrivilegeService privileges) : IStart
 
 public sealed class WindowsProtocolService(IPrivilegeService privileges) : IUrlProtocolService
 {
-    private static readonly string[] Schemes = ["saturn", "sar", "tt"];
+    private static readonly string[] Schemes = ["saturn"];
 
     public bool IsSupported => true;
 
