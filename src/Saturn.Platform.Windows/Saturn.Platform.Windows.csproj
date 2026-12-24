@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Saturn.Platform.Windows</RootNamespace>
+    <Description>Windows adapters (DPAPI, WinINet proxy, UAC, Registry, Wintun/engine platform, process owner lookup).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\shared\src\Saturn.Core\Saturn.Core.csproj" />
+    <ProjectReference Include="..\..\shared\src\Saturn.Engine\Saturn.Engine.csproj" />
+  </ItemGroup>
+
+</Project>
