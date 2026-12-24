@@ -1,0 +1,55 @@
+﻿<Application x:Class="St.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:St.Presentation.ViewModels;assembly=St.Presentation"
+             xmlns:views="clr-namespace:St.App.Views"
+             xmlns:conv="clr-namespace:St.App.Converters"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Dark.xaml" />
+                <ResourceDictionary Source="Themes/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <conv:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+            <conv:BoolToVisibilityConverter x:Key="InverseBoolToVisibility" Inverse="True" />
+            <conv:InverseBoolConverter x:Key="InverseBool" />
+            <conv:NullToVisibilityConverter x:Key="NullToVisibility" />
+            <conv:StringToVisibilityConverter x:Key="StringToVisibility" />
+            <conv:StateToBrushConverter x:Key="StateToBrush" />
+            <conv:StateToSoftBrushConverter x:Key="StateToSoftBrush" />
+            <conv:EngineFoundToBrushConverter x:Key="EngineFoundToBrush" />
+            <conv:EngineFoundToSoftBrushConverter x:Key="EngineFoundToSoftBrush" />
+            <conv:RuleActionToBrushConverter x:Key="RuleActionToBrush" />
+            <conv:RuleActionToSoftBrushConverter x:Key="RuleActionToSoftBrush" />
+            <conv:LogLevelToBrushConverter x:Key="LogLevelToBrush" />
+            <conv:LogLevelTextConverter x:Key="LogLevelText" />
+            <conv:InitialConverter x:Key="Initial" />
+            <conv:BytesConverter x:Key="Bytes" />
+            <conv:PingQualityToBrushConverter x:Key="PingQualityToBrush" />
+            <conv:PingQualityToSoftBrushConverter x:Key="PingQualityToSoftBrush" />
+            <conv:StateToFriendlyGlyphConverter x:Key="StateToFriendlyGlyph" />
+            <conv:NavGroupHeaderVisibilityConverter x:Key="NavGroupHeaderVisibility" />
+            <conv:EqualToBoolConverter x:Key="EqualToBool" />
+            <conv:PositiveIntToVisibilityConverter x:Key="PositiveIntToVisibility" />
+            <conv:RuleActionToGlyphConverter x:Key="RuleActionToGlyph" />
+
+            <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+                <views:DashboardView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ServersViewModel}">
+                <views:ServersView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:RoutingViewModel}">
+                <views:RoutingView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:LogsViewModel}">
+                <views:LogsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <views:SettingsView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

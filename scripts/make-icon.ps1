@@ -1,6 +1,6 @@
 Add-Type -AssemblyName System.Drawing
 
-$outDir = Join-Path $PSScriptRoot '..\src\Sp.App\Assets'
+$outDir = Join-Path $PSScriptRoot '..\src\St.App\Assets'
 New-Item -ItemType Directory -Force $outDir | Out-Null
 
 function New-RoundedRectPath([float]$x, [float]$y, [float]$w, [float]$h, [float]$r) {

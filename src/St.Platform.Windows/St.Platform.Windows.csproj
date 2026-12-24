@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>St.Platform.Windows</RootNamespace>
+    <Description>Windows adapters (DPAPI, WinINet proxy, UAC, Registry, Wintun/engine platform, process owner lookup).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\shared\src\St.Core\St.Core.csproj" />
+    <ProjectReference Include="..\..\shared\src\St.Engine\St.Engine.csproj" />
+  </ItemGroup>
+
+</Project>

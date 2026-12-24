@@ -1,29 +1,29 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sarproto/.github/main/assets/banners/sp-client-windows.svg" alt="SarProto for Windows" width="100%" />
+  <img src="https://raw.githubusercontent.com/sartun-vpn/.github/main/assets/banners/st-client-windows.svg" alt="SarTun for Windows" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/sarproto/sp-client-windows/actions/workflows/ci.yml"><img src="https://github.com/sarproto/sp-client-windows/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/sarproto/sp-client-windows/releases/latest"><img src="https://img.shields.io/github/v/release/sarproto/sp-client-windows?color=5B8DEF&label=release" alt="Latest Release" /></a>
-  <a href="https://sarproto.github.io/clients/windows"><img src="https://img.shields.io/badge/docs-sarproto.github.io-8B5CF6" alt="Docs" /></a>
+  <a href="https://github.com/sartun-vpn/st-client-windows/actions/workflows/ci.yml"><img src="https://github.com/sartun-vpn/st-client-windows/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/sartun-vpn/st-client-windows/releases/latest"><img src="https://img.shields.io/github/v/release/sartun-vpn/st-client-windows?color=5B8DEF&label=release" alt="Latest Release" /></a>
+  <a href="https://sartun-vpn.github.io/clients/windows"><img src="https://img.shields.io/badge/docs-sartun-vpn.github.io-8B5CF6" alt="Docs" /></a>
   <img src="https://img.shields.io/badge/.NET-10.0-512BD4" alt=".NET 10" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-10D99B" alt="MIT License" /></a>
 </p>
 
 <p align="center">
-  <a href="https://sarproto.github.io/">Website</a> ·
-  <a href="https://sarproto.github.io/clients/windows">Docs</a> ·
-  <a href="https://github.com/sarproto/sp-panel">Panel</a> ·
-  <a href="https://github.com/sarproto/sarproto">Protocol</a> ·
-  <a href="https://github.com/sarproto/sp-client-macos">macOS</a> ·
-  <a href="https://github.com/sarproto/sp-client-android">Android</a> ·
-  <a href="https://github.com/sarproto/sp-client-ios">iOS</a> ·
-  <a href="https://github.com/sarproto/sp-client-shared">Shared Core</a>
+  <a href="https://sartun-vpn.github.io/">Website</a> ·
+  <a href="https://sartun-vpn.github.io/clients/windows">Docs</a> ·
+  <a href="https://github.com/sartun-vpn/st-panel">Panel</a> ·
+  <a href="https://github.com/sartun-vpn/sartun">Protocol</a> ·
+  <a href="https://github.com/sartun-vpn/st-client-macos">macOS</a> ·
+  <a href="https://github.com/sartun-vpn/st-client-android">Android</a> ·
+  <a href="https://github.com/sartun-vpn/st-client-ios">iOS</a> ·
+  <a href="https://github.com/sartun-vpn/st-client-shared">Shared Core</a>
 </p>
 
-# SarProto for Windows
+# SarTun for Windows
 
-A modern, minimal open-source VPN client for Windows built with **WPF** and **.NET 10**. Powered by the portable [sp-client-shared](https://github.com/sarproto/sp-client-shared) core (`shared/` submodule) and the upstream [TrustTunnel Client](https://github.com/TrustTunnel/TrustTunnelClient) engine (Apache-2.0, v1.3.0).
+A modern, minimal open-source VPN client for Windows built with **WPF** and **.NET 10**. Powered by the portable [st-client-shared](https://github.com/sartun-vpn/st-client-shared) core (`shared/` submodule) and the upstream [TrustTunnel Client](https://github.com/TrustTunnel/TrustTunnelClient) engine (Apache-2.0, v1.3.0).
 
 ## Features
 
@@ -47,10 +47,10 @@ A modern, minimal open-source VPN client for Windows built with **WPF** and **.N
 
 ## Installation
 
-Download `sp-client-windows-win-x64.zip` from [Releases](https://github.com/sarproto/sp-client-windows/releases/latest) and verify its SHA-256 against `SHA256SUMS.txt`.
+Download `st-client-windows-win-x64.zip` from [Releases](https://github.com/sartun-vpn/st-client-windows/releases/latest) and verify its SHA-256 against `SHA256SUMS.txt`.
 
 1. Extract the entire archive to a writable folder (do not run from inside the zip).
-2. Run `SpUI.exe`. Current builds are unsigned, so Windows SmartScreen may show a warning — choose **More info → Run anyway**.
+2. Run `StUI.exe`. Current builds are unsigned, so Windows SmartScreen may show a warning — choose **More info → Run anyway**.
 3. Add a server by pasting a `sar://` or `tt://` link, importing a TOML file, or adding a subscription URL.
 4. Click the orb to connect. **TUN** mode requests UAC elevation and uses the bundled Wintun driver.
 
@@ -59,13 +59,13 @@ Download `sp-client-windows-win-x64.zip` from [Releases](https://github.com/sarp
 Requirements: Windows 10/11 x64 and .NET 10 SDK.
 
 ```powershell
-git clone --recursive https://github.com/sarproto/sp-client-windows.git
-cd sp-client-windows
+git clone --recursive https://github.com/sartun-vpn/st-client-windows.git
+cd st-client-windows
 # if cloned without --recursive:
 git submodule update --init --recursive
 
-dotnet build SpUI.slnx -c Release
-dotnet test SpUI.slnx -c Release --no-build
+dotnet build StUI.slnx -c Release
+dotnet test StUI.slnx -c Release --no-build
 python shared/scripts/check-ui-contract.py --repo .
 ```
 
@@ -81,19 +81,19 @@ To fetch the pinned TrustTunnel Client v1.3.0 engine with SHA-256 verification:
 powershell -ExecutionPolicy Bypass -File scripts\fetch-engine.ps1
 ```
 
-The portable core, deep links, routing compiler, mixed HTTP/SOCKS5 router, UDP relay, and ViewModels are covered by 100 unit tests in [sp-client-shared](https://github.com/sarproto/sp-client-shared).
+The portable core, deep links, routing compiler, mixed HTTP/SOCKS5 router, UDP relay, and ViewModels are covered by 100 unit tests in [st-client-shared](https://github.com/sartun-vpn/st-client-shared).
 
 ## Architecture
 
-- `src/Sp.App` (`net10.0-windows`) — WPF UI, XAML views, themes, tray service, dialogs, composition root.
-- `src/Sp.Platform.Windows` (`net10.0-windows`) — DPAPI, WinINet system proxy, UAC elevation, Registry autostart/protocol handlers (`sar://` & `tt://`), Wintun integration, IPv4/IPv6 process resolver.
-- `shared/` (`sp-client-shared`, `net10.0`) — `Sp.Core`, `Sp.Engine`, `Sp.Routing`, `Sp.Desktop`, `Sp.AppLogic`, `Sp.Presentation`.
+- `src/St.App` (`net10.0-windows`) — WPF UI, XAML views, themes, tray service, dialogs, composition root.
+- `src/St.Platform.Windows` (`net10.0-windows`) — DPAPI, WinINet system proxy, UAC elevation, Registry autostart/protocol handlers (`sar://` & `tt://`), Wintun integration, IPv4/IPv6 process resolver.
+- `shared/` (`st-client-shared`, `net10.0`) — `St.Core`, `St.Engine`, `St.Routing`, `St.Desktop`, `St.AppLogic`, `St.Presentation`.
 
-Full documentation is available at [https://sarproto.github.io/clients/windows](https://sarproto.github.io/clients/windows).
+Full documentation is available at [https://sartun-vpn.github.io/clients/windows](https://sartun-vpn.github.io/clients/windows).
 
 ## Configuration storage
 
-Data is stored under `%LocalAppData%\SpUI` (override with `SPUI_HOME`; isolate single-instance mutex/pipe with `SPUI_INSTANCE`):
+Data is stored under `%LocalAppData%\StUI` (override with `STUI_HOME`; isolate single-instance mutex/pipe with `STUI_INSTANCE`):
 
 - `settings.json` — application preferences;
 - `profiles.json` — server profiles (secrets encrypted with Windows DPAPI);

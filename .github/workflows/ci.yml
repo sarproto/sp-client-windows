@@ -41,11 +41,11 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Build
-        run: dotnet build SpUI.slnx -c Release --nologo
+        run: dotnet build StUI.slnx -c Release --nologo
 
       - name: Test
         run: >-
-          dotnet test SpUI.slnx -c Release --no-build --nologo
+          dotnet test StUI.slnx -c Release --no-build --nologo
           --logger "trx;LogFileName=windows-tests.trx"
           --results-directory artifacts/test-results
 
@@ -55,17 +55,17 @@ jobs:
       - name: Package build artifact
         run: |
           New-Item -ItemType Directory -Force artifacts | Out-Null
-          $zip = "artifacts\sp-client-windows-win-x64.zip"
+          $zip = "artifacts\st-client-windows-win-x64.zip"
           Compress-Archive -Path publish\* -DestinationPath $zip -Force
           $hash = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
-          "$hash  sp-client-windows-win-x64.zip" | Set-Content -Encoding ascii -NoNewline "artifacts\SHA256SUMS.txt"
+          "$hash  st-client-windows-win-x64.zip" | Set-Content -Encoding ascii -NoNewline "artifacts\SHA256SUMS.txt"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sp-client-windows-win-x64
+          name: st-client-windows-win-x64
           path: |
-            artifacts/sp-client-windows-win-x64.zip
+            artifacts/st-client-windows-win-x64.zip
             artifacts/SHA256SUMS.txt
           if-no-files-found: error
 
@@ -88,7 +88,7 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
-          name: sp-client-windows-win-x64
+          name: st-client-windows-win-x64
           path: artifacts
 
       - name: Publish build pre-release (main)
@@ -102,9 +102,9 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" artifacts/sp-client-windows-win-x64.zip artifacts/SHA256SUMS.txt --clobber
+            gh release upload "$TAG" artifacts/st-client-windows-win-x64.zip artifacts/SHA256SUMS.txt --clobber
           else
-            gh release create "$TAG" artifacts/sp-client-windows-win-x64.zip artifacts/SHA256SUMS.txt \
+            gh release create "$TAG" artifacts/st-client-windows-win-x64.zip artifacts/SHA256SUMS.txt \
               --target "$SHA" \
               --title "Windows build ${{ github.run_number }}" \
               --prerelease \
@@ -121,12 +121,12 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" artifacts/sp-client-windows-win-x64.zip artifacts/SHA256SUMS.txt --clobber
-            gh release edit "$TAG" --title "SarProto for Windows $TAG" --latest
+            gh release upload "$TAG" artifacts/st-client-windows-win-x64.zip artifacts/SHA256SUMS.txt --clobber
+            gh release edit "$TAG" --title "SarTun for Windows $TAG" --latest
           else
-            gh release create "$TAG" artifacts/sp-client-windows-win-x64.zip artifacts/SHA256SUMS.txt \
+            gh release create "$TAG" artifacts/st-client-windows-win-x64.zip artifacts/SHA256SUMS.txt \
               --target "$SHA" \
-              --title "SarProto for Windows $TAG" \
+              --title "SarTun for Windows $TAG" \
               --latest \
               --generate-notes
           fi

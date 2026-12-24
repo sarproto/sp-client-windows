@@ -1,5 +1,5 @@
 param(
-    [string]$Destination = (Join-Path (Split-Path -Parent $PSScriptRoot) "third_party\sp"),
+    [string]$Destination = (Join-Path (Split-Path -Parent $PSScriptRoot) "third_party\st"),
     [string]$Version = "1.3.0",
     [string]$ExpectedSha256 = "3c149e575fc3614cc184030b6a5188dc57f3d9c5cb91a264de6206d4416e5338"
 )
@@ -7,9 +7,9 @@ param(
 $ErrorActionPreference = "Stop"
 $assetName = "trusttunnel_client-v$Version-windows-x86_64.zip"
 $url = "https://github.com/TrustTunnel/TrustTunnelClient/releases/download/v$Version/$assetName"
-$headers = @{ "User-Agent" = "SarProto-Windows-Setup" }
+$headers = @{ "User-Agent" = "SarTun-Windows-Setup" }
 
-$temp = Join-Path ([System.IO.Path]::GetTempPath()) ("sp-engine-" + [Guid]::NewGuid().ToString("N"))
+$temp = Join-Path ([System.IO.Path]::GetTempPath()) ("st-engine-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force $temp | Out-Null
 try {
     $zip = Join-Path $temp $assetName
@@ -32,7 +32,7 @@ try {
 
     New-Item -ItemType Directory -Force $Destination | Out-Null
     $files = @{
-        "trusttunnel_client.exe" = "sp_client.exe"
+        "trusttunnel_client.exe" = "st_client.exe"
         "wintun.dll" = "wintun.dll"
         "LICENSE.txt" = "LICENSE.txt"
         "LICENSE" = "LICENSE.txt"
